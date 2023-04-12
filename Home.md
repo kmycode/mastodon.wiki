@@ -8,3 +8,11 @@ Welcome to the kmyblue wiki!
 
 ## メンテナンス予定
 * [[23/4/2メンテナンス]]
+
+## kmyblue独自実装API（Fedibird互換含む）
+* [[絵文字リアクションAPI]]（Fedibird互換）
+* [[横長絵文字API]]（Fedibird互換）
+* [[メディア拡張API]]
+* [[ローカル公開API]]
+* [[検索許可API]]（Fedibirdと互換性なし／改善予定）
+* [[MarkdownAPI]]

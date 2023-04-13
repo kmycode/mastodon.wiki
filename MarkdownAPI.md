@@ -19,9 +19,10 @@ kmyblueではMarkdownを有効にするかを投稿ごとに決定します。
 `status`オブジェクト、`status_edit`オブジェクトに以下のプロパティが追加されています。
 ```json
 {
-  "markdown": "（論理値）trueならマークダウンを有効"
+  "markdown": "（論理値）trueならマークダウンが有効になっている"
 }
 ```
+また、`markdown`が`true`の場合、`content`にはMarkdownがHTMLに変換された後の文字列が入っています。
 
 ## 投稿／編集
 投稿／編集APIを呼び出す場合、JSONの以下のプロパティに追加で指定できる値があります。

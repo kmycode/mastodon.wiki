@@ -25,7 +25,7 @@ kmyblueでは独自の公開範囲「ローカル公開」があります。こ�
 既存のプロパティ`visibility`には、`public unlisted private direct limited`のみが入ります。`public_unlisted`は`public`に変換されます。`visibility_ex`の中身も`visibility`と基本的には同一ですが、`public_unlisted`は変換されずそのまま入りますので、ここでローカル公開を判定可能です。
 
 ## 投稿
-投稿APIを呼び出す場合、JSONの以下のプロパティに追加で指定できる値があります。
+投稿APIを呼び出す場合、JSONの以下のプロパティに追加で指定できる値があります。`public_unlisted`を指定することで、その投稿は「ローカル公開」になります。
 
 ```json
 {

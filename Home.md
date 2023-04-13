@@ -16,3 +16,4 @@ Welcome to the kmyblue wiki!
 * [[ローカル公開API]]
 * [[検索許可API]]（Fedibirdと互換性なし／改善予定）
 * [[MarkdownAPI]]
+* [[投稿内リンクの独自セキュリティ仕様]]

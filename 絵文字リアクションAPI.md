@@ -1,8 +1,8 @@
 ## 対応可否の判定方法
 下記のエンドポイントで取得できるJSONについて
 ```
-https://kmy.blue/api/v1/instance
-https://kmy.blue/api/v2/instance
+/api/v1/instance
+/api/v2/instance
 ```
 下記の配列に値があるかで判定してください
 ```json

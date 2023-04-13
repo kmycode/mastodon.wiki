@@ -25,7 +25,7 @@ kmyblueではMarkdownを有効にするかを投稿ごとに決定します。
 また、`markdown`が`true`の場合、`content`にはMarkdownがHTMLに変換された後の文字列が入っています。ここで追加で使われる可能性のあるHTMLタグは以下の通りになります。
 
 ```
-strong em del u ul ol li sup code pre hr
+strong em del u ul ol li sup code pre hr blockquote
 ```
 
 ## 投稿／編集

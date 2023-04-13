@@ -22,7 +22,11 @@ kmyblueではMarkdownを有効にするかを投稿ごとに決定します。
   "markdown": "（論理値）trueならマークダウンが有効になっている"
 }
 ```
-また、`markdown`が`true`の場合、`content`にはMarkdownがHTMLに変換された後の文字列が入っています。
+また、`markdown`が`true`の場合、`content`にはMarkdownがHTMLに変換された後の文字列が入っています。ここで追加で使われる可能性のあるHTMLタグは以下の通りになります。
+
+```
+strong em del u ul ol li sup code pre
+```
 
 ## 投稿／編集
 投稿／編集APIを呼び出す場合、JSONの以下のプロパティに追加で指定できる値があります。

@@ -36,7 +36,8 @@
 `status`オブジェクトに以下のプロパティが追加されています。
 ```json
 {
-  "emoji_reactions": []
+  "emoji_reactions": [],
+  "emoji_reactions_count": "（数値）絵文字リアクションのカウント（23/4/14現在ストリーミングでは未対応）"
 }
 ```
 `emoji_reactions`は、以下のオブジェクトの配列です。

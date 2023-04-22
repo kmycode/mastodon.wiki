@@ -2,6 +2,9 @@
 
 ただしkmyblueは今後８枚を超えた分にも対応する可能性があります。kmyblue以外のサーバーが将来、kmyblueよりも多くの枚数に対応する可能性もあります。クライアントアプリがUIを設計する時には、それを考慮することを推奨します。
 
+## 廃止について
+本APIは、多数のクライアントアプリで、`Status`オブジェクトにおける５個以上の要素を含む`media_attachments`への対応が確認されているため、近日廃止される見込みです。廃止後は`/api/v1/instance`で`kmyblue_extra_media_attachments`が削除され、`Status`オブジェクトの`media_attachments_ex`プロパティが削除されます。その代わり、`media_attachments`配列には５個以上のメディア情報が含まれます
+
 ## 対応可否の判定方法
 下記のエンドポイントで取得できるJSONについて
 ```

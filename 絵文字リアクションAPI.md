@@ -18,8 +18,10 @@
 ```json
 {
   "configuration": {
-    "emoji_reactions": "（数値）１つの投稿につけられる最大数",
-    "emoji_reactions_per_account": "（数値）１つのアカウントが１つの投稿につけられる最大数"
+    "emoji_reactions": {
+      "max_reactions": "（数値）１つの投稿につけられる最大数",
+      "max_reactions_per_account": "（数値）１つのアカウントが１つの投稿につけられる最大数"
+    }
   }
 }
 ```

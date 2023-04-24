@@ -11,6 +11,9 @@ Welcome to the kmyblue wiki!
 ## メンテナンス予定
 * [[23/4/2メンテナンス]]
 
+## 他サーバーの方向け
+* [[他サーバーの方がアンテナ機能への掲載を拒否する方法]] - 2023年4月25日実装予定のアンテナ機能について
+
 ## kmyblue独自実装API（Fedibird互換含む）
 * [[絵文字リアクションAPI]]（Fedibird互換）
 * [[横長絵文字API]]（Fedibird互換）
@@ -19,3 +22,7 @@ Welcome to the kmyblue wiki!
 * [[検索許可API]]（Fedibirdと互換性なし／改善予定）
 * [[MarkdownAPI]]
 * [[投稿内リンクの独自セキュリティ仕様]]
+
+## kmyblue ActivityPub仕様（Fedibird互換含む）
+* [[検索許可AP仕様]]（Fedibird互換）
+* [[購読許可AP仕様]]

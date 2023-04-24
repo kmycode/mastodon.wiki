@@ -21,6 +21,7 @@ Welcome to the kmyblue wiki!
 * [[メディア拡張API]] - 近日廃止の可能性あり
 * [[ローカル公開API]]
 * [[検索許可API]]（Fedibirdと互換性なし／改善予定）
+* [[購読許可API]]
 * [[MarkdownAPI]]
 * [[投稿内リンクの独自セキュリティ仕様]]
 

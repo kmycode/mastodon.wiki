@@ -21,12 +21,14 @@ Welcome to the kmyblue wiki!
 ## kmyblue独自実装API（Fedibird互換含む）
 * [[絵文字リアクションAPI]]（Fedibird互換）
 * [[横長絵文字API]]（Fedibird互換）
-* [[メディア拡張API]] - 近日廃止の可能性あり
 * [[ローカル公開API]]
 * [[検索許可API]]（Fedibirdと互換性なし／改善予定）
 * [[購読許可API]]
 * [[MarkdownAPI]]
 * [[投稿内リンクの独自セキュリティ仕様]]
+
+### 廃止
+* [[メディア拡張API]] - 廃止済
 
 ## kmyblue ActivityPub仕様（Fedibird互換含む）
 * [[検索許可AP仕様]]（Fedibird互換）

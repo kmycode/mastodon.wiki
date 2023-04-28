@@ -26,6 +26,7 @@ Welcome to the kmyblue wiki!
 * [[MarkdownAPI]]
 * [[アンテナAPI]]
 * [[購読許可API]]
+* [[ドメインブロック拡張API]]
 * [[投稿内リンクの独自セキュリティ仕様]]
 
 ### 廃止

@@ -34,4 +34,5 @@ Welcome to the kmyblue wiki!
 
 ## kmyblue ActivityPub仕様（Fedibird互換含む）
 * [[検索許可AP仕様]]（Fedibird互換）
+* [[ユーザー追加設定AP仕様]]（Fedibird互換）
 * [[購読許可AP仕様]]

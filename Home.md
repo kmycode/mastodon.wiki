@@ -22,7 +22,7 @@ Welcome to the kmyblue wiki!
 * [[絵文字リアクションAPI]]（Fedibird互換）
 * [[横長絵文字API]]（Fedibird互換）
 * [[ローカル公開API]]
-* [[検索許可API]]（Fedibirdと互換性なし／改善予定）
+* [[検索許可API]]（4.2.0からFedibird互換予定）
 * [[MarkdownAPI]]
 * [[アンテナAPI]]
 * [[購読許可API]]

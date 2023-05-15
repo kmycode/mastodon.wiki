@@ -29,7 +29,6 @@ Welcome to the kmyblue wiki!
 * [[購読許可API]]
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibird互換）
-* [[AI拒否設定API]]
 * [[投稿内リンクの独自セキュリティ仕様]]
 
 ### 廃止

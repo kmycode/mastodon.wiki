@@ -20,7 +20,7 @@ Welcome to the kmyblue wiki!
 
 ## kmyblue独自実装API（Fedibird互換含む）
 * [[絵文字リアクションAPI]]（Fedibird互換）
-* [[絵文字リアクションAPI (glitch-toc)]]（glitch-soc互換）4.2.0以降対応予定／なお当該修正はglitch-socではまだレビュー中
+* [[絵文字リアクションAPI (glitch-soc)]]（glitch-soc互換）4.2.0以降対応予定／なお当該修正はglitch-socではまだレビュー中
 * [[横長絵文字API]]（Fedibird互換）
 * [[カスタム絵文字API]]（Fedibirdと一部互換）
 * [[ローカル公開API]]

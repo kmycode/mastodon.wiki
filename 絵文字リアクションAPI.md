@@ -87,7 +87,7 @@ POST /api/v1/statuses/:status_id/emoji_reactions  [POST parameter: emoji]
 
 ### READ（投稿の絵文字リアクション一覧を取得する）
 ```
-GET /api/v1/statuses/:status_id/emoji_reactioned_by
+GET /api/v1/statuses/:status_id/emoji_reactioned_by [Fedibird互換]
 ```
 | パラメータ名 | 例 | 説明 |
 | --- | --- | --- |
@@ -106,28 +106,7 @@ GET /api/v1/statuses/:status_id/emoji_reactioned_by
 }
 ```
 
-### READ（投稿に絵文字リアクションをつけたアカウント一覧を取得する）
-```
-GET /api/v1/statuses/:status_id/emoji_reactioned_by_accounts
-```
-| パラメータ名 | 例 | 説明 |
-| --- | --- | --- |
-| `status_id` | `110188477233157880` | 対象投稿のID |
-
-戻り値：下記オブジェクトの配列
-
-```json
-{
-  "id": "（文字列）内部レコードのID。Reactなどで１行ごとにユニークなIDが必要な場合に使用",
-  "name": "（文字列）😀/igyoのいずれかのフォーマットが入る。ドメイン名は含まれない",
-  "url": "（文字列|undefined）カスタム絵文字の場合、絵文字のURL",
-  "static_url": "（文字列|undefined）カスタム絵文字かつアニメーションする絵文字の場合、アニメーションしない画像のURL",
-  "domain": "（文字列|undefined|null）リモートからの絵文字の場合、カスタム絵文字のドメイン",
-  "account": "（オブジェクト）絵文字を付けたアカウント情報"
-}
-```
-
-`favourited_by_accounts`などと異なり、単純なアカウントの配列ではなく絵文字の情報が付加されることに注意してください。また、同じアカウントが複数含まれる場合があることに注意してください。
+`favourited_by`などと異なり、単純なアカウントの配列ではなく絵文字の情報が付加されることに注意してください。また、同じアカウントが複数含まれる場合があることに注意してください。
 
 ### DELETE（投稿の絵文字リアクションを個別に削除する）
 以下のいずれか

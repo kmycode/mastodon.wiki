@@ -69,3 +69,22 @@ POST /api/v1/reaction_deck
   "static_url": "（文字列|undefined）アニメーションする絵文字の場合、アニメーションしない画像のURL"
 }
 ```
+
+### REMOVE BULK（デッキから絵文字を削除する）
+```
+POST /api/v1/remove_reaction_deck
+```
+| パラメータ名 | 例 | 説明 |
+| --- | --- | --- |
+| `emojis` | `[ { id: 3 }, { id: 5 } ]` | 削除する絵文字の`id`のみが格納された配列 |
+
+戻り値：下記オブジェクトの配列
+
+```json
+{
+  "id": "（数値）並び替えに使用",
+  "name": "（文字列）😀/igyoのいずれかのフォーマットが入る。ドメイン名は含まれない",
+  "url": "（文字列|undefined）絵文字のURL",
+  "static_url": "（文字列|undefined）アニメーションする絵文字の場合、アニメーションしない画像のURL"
+}
+```

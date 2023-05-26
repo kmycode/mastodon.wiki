@@ -43,6 +43,8 @@ GET /api/v1/reaction_deck
 
 なお実際には[[横長絵文字API]]が有効になっている場合、`width`、`height`プロパティが追加されます。
 
+なお、戻り値には同じ絵文字が複数含まれている場合があります。
+
 ### UPDATE BULK（デッキに絵文字を登録する）
 ```
 POST /api/v1/reaction_deck
@@ -60,3 +62,5 @@ POST /api/v1/reaction_deck
   "static_url": "（文字列|undefined）アニメーションする絵文字の場合、アニメーションしない画像のURL"
 }
 ```
+
+同じ絵文字を複数登録することも可能で、その扱いはクライアントアプリに一任されます。

@@ -55,7 +55,6 @@ POST /api/v1/reaction_deck
 
 ```json
 {
-  "id": "（数値）並び替えに使用",
   "name": "（文字列）😀/igyoのいずれかのフォーマットが入る。ドメイン名は含まれない",
   "url": "（文字列|undefined）絵文字のURL",
   "static_url": "（文字列|undefined）アニメーションする絵文字の場合、アニメーションしない画像のURL"

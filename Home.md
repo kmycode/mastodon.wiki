@@ -31,6 +31,7 @@ Welcome to the kmyblue wiki!
 * [[MarkdownAPI]]
 * [[アンテナAPI]]
 * [[購読許可API]]
+* [[投稿参照API]]
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibird互換）
 * [[投稿内リンクの独自セキュリティ仕様]]

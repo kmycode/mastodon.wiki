@@ -32,7 +32,7 @@ Welcome to the kmyblue wiki!
 * [[アンテナAPI]]
 * [[フィルター拡張API]]
 * [[購読許可API]]
-* [[投稿参照API]]
+* [[投稿参照API]]（Fedibird互換）
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibird互換）
 * [[投稿内リンクの独自セキュリティ仕様]]

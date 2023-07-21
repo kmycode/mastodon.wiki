@@ -1,4 +1,4 @@
-kmy.blueサーバー向けルールはWTFPLに基づき、どなたでも自由に複製・改変して自分のサーバーのルールに適用できます。著作権表記は**全く**必要ありません。
+kmy.blueサーバー向けルールは[WTFPL](http://www.wtfpl.net/)に基づき、どなたでも自由に複製・改変して自分のサーバーのルールに適用できます。著作権表記は**全く**必要ありません。
 
 ```
             DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE

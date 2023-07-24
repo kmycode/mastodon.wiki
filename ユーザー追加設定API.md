@@ -15,6 +15,9 @@
   "hide_statuses_count": "（論理値）trueなら投稿数を隠す",
   "hide_following_count": "（論理値）trueならフォロー数を隠す",
   "hide_followers_count": "（論理値）trueならフォロワー数を隠す",
-  "hide_network": "（論理値）trueならフォロー・フォロワー一覧を隠す"
+  "hide_network": "（論理値）trueならフォロー・フォロワー一覧を隠す",
+  "emoji_reaction_must_following": "（論理値）trueならフォロー相手からのスタンプのみを受け付ける",
+  "emoji_reaction_must_follower": "（論理値）trueならフォロワーからのスタンプのみを受け付ける",
+  "emoji_reaction_deny_from_all": "（論理値）trueならすべてのユーザーからのスタンプを受け付けない"
 }
 ```

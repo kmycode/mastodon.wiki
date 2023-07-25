@@ -16,7 +16,7 @@
 ## Fedibird互換情報
 当サーバーの投稿参照機能はFedibirdと互換性があります。
 
-* 【23/7現在】`/api/v1/statuses/:statusId/context`において、Fedibirdでは参照に関連した返信もまとめて返すようですが、kmyblueでは直近の参照投稿しか返しません
+* 【23/7現在】`/api/v1/statuses/:statusId/context`において、Fedibirdでは参照ツリーを返すようですが、kmyblueでは直近の参照投稿しか返しません
 
 ## 既存のオブジェクトに追加されたプロパティ
 `status`オブジェクトに以下のプロパティが追加されています。
@@ -35,7 +35,6 @@
 ### 新規投稿
 
 新規`status`を作成するAPI（投稿するAPI）に、下記のプロパティが追加されています。  
-【7/15現在】kmyblueにおいてこのAPIは正常に動作せずエラーを返す可能性があります
 
 ```
 POST /api/v1/statuses
@@ -52,7 +51,6 @@ POST /api/v1/statuses
 ### 投稿編集
 
 既存`status`を編集するAPIに、下記のプロパティが追加されています。  
-【7/15現在】kmyblueにおいてこのAPIは正常に動作せずエラーを返す可能性があります
 
 ```
 PUT /api/v1/statuses/:statusId
@@ -76,7 +74,7 @@ GET /api/v1/statuses/:statusId/context
 
 ```json
 {
-  "references": "（Status配列）この投稿が参照した投稿の一覧"
+  "references": "（Status配列）この投稿が参照した投稿オブジェクトの一覧"
 }
 ```
 
@@ -90,7 +88,8 @@ GET /api/v1/statuses/:statusId/references
 
 ## 投稿本文での参照指定フォーマット
 
-上記APIで指定する他にも、投稿本文に投稿のURLを直接記述することで、参照とすることが可能です。この場合`status_reference_ids`に参照先投稿IDを別途指定する必要はありません。重複で指定されていた場合はエラーとならず、参照一覧は重複する要素が除外されます。
+上記APIで指定する他にも、投稿本文に投稿のURLを直接記述することで、参照とすることが可能です。これはkmyblue独自の仕様であり、他のサーバーからの投稿に対しても適用されます。  
+`status_reference_ids`に参照先投稿IDを別途指定する必要はありません。重複で指定されていた場合はエラーとならず、参照一覧は重複する要素が除外されます。
 
 投稿本文内からは、以下の正規表現を使用して参照を抽出します。
 

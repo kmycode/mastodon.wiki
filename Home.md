@@ -27,6 +27,7 @@ Welcome to the kmyblue wiki!
 * [[リアクションデッキAPI]]
 * [[ローカル公開API]]
 * [[ログインユーザーのみ公開API]]
+* [[相互のみ公開API]]
 * [[検索許可API]]（Fedibirdと一部互換）
 * [[メディア付き投票]]（Fedibird互換）
 * [[MarkdownAPI]]

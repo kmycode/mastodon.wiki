@@ -45,4 +45,5 @@ Welcome to the kmyblue wiki!
 * [[検索許可AP仕様]]（Fedibird互換）
 * [[ユーザー追加設定AP仕様]]（Fedibird互換）
 * [[購読許可AP仕様]]
+* [[投稿限定範囲AP仕様]]
 * [[ログインユーザーのみ閲覧可能投稿AP仕様]]

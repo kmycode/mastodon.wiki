@@ -17,7 +17,7 @@ kmyblueでは独自の公開範囲「相互のみ」があります。これは�
 ```
 
 ## 既存のオブジェクトに追加されたプロパティ
-`Status`オブジェクトに`limited_scope`プロパティが追加されています。相互限定投稿であるかは、`visibility`が`limited`、かつ`limited_scope`が`mutual`になんっているかで判別してください。
+`Status`オブジェクトに`limited_scope`プロパティが追加されています。相互限定投稿であるかは、`visibility`が`limited`、かつ`limited_scope`が`mutual`になっているかで判別してください。
 
 ## 投稿
 投稿APIを呼び出す場合、JSONの以下のプロパティに追加で指定できる値があります。`mutual`を指定することで、その投稿は「相互のみ」になります。ただしこのAPIの戻り値では、`visibility`は`limited`になることに留意してください。

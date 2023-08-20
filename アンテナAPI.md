@@ -51,6 +51,16 @@ GET /api/v1/streaming/antenna?antenna=:antenna_id
 
 アンテナのストリーミングに接続します。アンテナによって検出された投稿が、このストリーミングを通してリアルタイムに配信されます。
 
+## 追加されたタイムライン
+```
+GET /api/v1/timelines/antenna/:antenna_id
+```
+| パラメータ名 | 例 | 説明 |
+| --- | --- | --- |
+| `antenna_id` | `24` | 対象アンテナのID |
+
+アンテナのタイムラインを取得します。アンテナによって検出された投稿が返されます。タイムラインのページングなどは、他のAPI（`/api/v1/timelines/list/:list_id`など）に準じます。
+
 ## アンテナの一覧を取得
 ```
 GET /api/v1/antennas

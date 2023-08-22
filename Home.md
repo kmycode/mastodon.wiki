@@ -32,6 +32,7 @@ Welcome to the kmyblue wiki!
 * [[メディア付き投票]]（Fedibird互換）
 * [[MarkdownAPI]]
 * [[アンテナAPI]]
+* [[サークルAPI]]（Fedibirdと一部互換）
 * [[フィルター拡張API]]
 * [[購読許可API]]
 * [[投稿参照API]]（Fedibird互換）

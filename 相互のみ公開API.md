@@ -16,6 +16,12 @@ kmyblueでは独自の公開範囲「相互のみ」があります。これは�
 }
 ```
 
+## Fedibird互換情報
+このAPIはFedibirdの相互フォロー限定と互換性があります。
+
+* 【23/8現在】Fedibirdは`limited_scope`をサポートしません
+* 【23/8現在】Fedibirdでは`POST /api/v1/statuses`による投稿の時の戻り値に`circle_id`が含まれますが、kmyblueでは含まれません
+
 ## 既存のオブジェクトに追加されたプロパティ
 `Status`オブジェクトに`limited_scope`プロパティが追加されています。相互限定投稿であるかは、`visibility`が`limited`、かつ`limited_scope`が`mutual`になっているかで判別してください。
 

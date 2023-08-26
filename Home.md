@@ -34,6 +34,7 @@ Welcome to the kmyblue wiki!
 * [[アンテナAPI]]
 * [[サークルAPI]]（Fedibirdと一部互換）
 * [[フィルター拡張API]]
+* [[ブックマークカテゴリAPI]]
 * [[購読許可API]]
 * [[投稿参照API]]（Fedibird互換）
 * [[ドメインブロック拡張API]]

@@ -18,6 +18,7 @@
   "hide_network": "（論理値）trueならフォロー・フォロワー一覧を隠す",
   "emoji_reaction_must_following": "（論理値）trueならフォロー相手からのスタンプのみを受け付ける",
   "emoji_reaction_must_follower": "（論理値）trueならフォロワーからのスタンプのみを受け付ける",
-  "emoji_reaction_deny_from_all": "（論理値）trueならすべてのユーザーからのスタンプを受け付けない"
+  "emoji_reaction_deny_from_all": "（論理値）trueならすべてのユーザーからのスタンプを受け付けない",
+  "translatable_private": "（論理値）trueなら非公開投稿の翻訳を許可する"
 }
 ```

@@ -16,9 +16,7 @@
   "hide_following_count": "（論理値）trueならフォロー数を隠す",
   "hide_followers_count": "（論理値）trueならフォロワー数を隠す",
   "hide_network": "（論理値）trueならフォロー・フォロワー一覧を隠す",
-  "emoji_reaction_must_following": "（論理値）trueならフォロー相手からのスタンプのみを受け付ける",
-  "emoji_reaction_must_follower": "（論理値）trueならフォロワーからのスタンプのみを受け付ける",
-  "emoji_reaction_deny_from_all": "（論理値）trueならすべてのユーザーからのスタンプを受け付けない",
+  "emoji_reaction_policy": "（列挙値）allow:全員に許可、block:全員禁止、outside_only:片思い・両思いに許可、followees_only:自分のフォロー相手のみに許可、followers_only:自分のフォロワーに許可、mutuals_only:相互のみに許可、block_and_hide:全員禁止のうえで既存のものも全て隠す",
   "translatable_private": "（論理値）trueなら非公開投稿の翻訳を許可する"
 }
 ```

@@ -42,6 +42,7 @@ Welcome to the kmyblue wiki!
 * [[投稿参照API]]（Fedibird互換）
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibird互換）
+* [[警告通知API]]
 * [[投稿内リンクの独自セキュリティ仕様]]
 
 ### 廃止

@@ -95,7 +95,7 @@ sudo -u postgres psql << EOF
 EOF
 ```
 
-Mastodonの初期セットアップは、下記コマンドより実行できます。途中で設定に失敗した場合は最初からやり直す必要が発生するので、自動インストールスクリプトに以下のコマンドは含めていません。
+Mastodonの初期セットアップは、下記コマンドより実行できます。（さっきrootに戻った人は`sudo su - mastodon`で`mastodon`ユーザーにログインし直して、`~/live`ディレクトリに移動してね）途中で設定に失敗した場合は最初からやり直す必要が発生するので、自動インストールスクリプトに以下のコマンドは含めていません。
 
 ```
 RAILS_ENV=production bundle exec rake mastodon:setup

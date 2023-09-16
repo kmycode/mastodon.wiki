@@ -21,6 +21,7 @@ kmyblueでは上記本家Mastodonのドキュメントに掲載されている�
 自動セットアップスクリプトは、以下の設定を行います。
 
 | 項目 | 値 |
+| --- | --- |
 | PostgreSQL ユーザー名 | `mastodon` |
 | PostgreSQL DB名 | `mastodon_production` |
 | PostgreSQL パスワード | `ohagi` |
@@ -44,6 +45,8 @@ mastodon-streaming.service
 mastodon-streaming@.service   <-- 普段は使わない
 mastodon-sidekiq.service
 ```
+
+#### インストール手順
 
 まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。これは推奨ではなく必須です。
 
@@ -77,7 +80,12 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastod
   install/setup3.sh
 ```
 
-このスクリプトの途中で`Error running install script for optional dependency: "/home/mastodon/live/node_modules/bufferutil"`というエラーが出ますが、無視して構いません。気になる方はここで調べて自力で直しても大丈夫です。
+このスクリプトの途中で`Error running install script for optional dependency: "/home/mastodon/live/node_modules/bufferutil"`というエラーが出ますが、無視して構いません。気になる方はここで調べて自力で直しても大丈夫です。  
+スクリプトの実行が終わったら、シェルスクリプトの実行権限変更がgitの変更になってしまうため、以下コマンドで取り消しておきます。
+
+```
+git reset --hard @
+```
 
 これが終わったら早速セットアップといきたいのですが、その前にPostgresSQLの`mastodon`アカウントのパスワードを変更したい人はいったん`root`ユーザーに戻って、以下のコマンドを実行してください。
 

@@ -18,6 +18,33 @@ kmyblueでは上記本家Mastodonのドキュメントに掲載されている�
 - ElasticSearchのインストール
 - サーバーのチューイング（人が増えた場合の設定変更など）
 
+自動セットアップスクリプトは、以下の設定を行います。
+
+| 項目 | 値 |
+| PostgreSQL ユーザー名 | `mastodon` |
+| PostgreSQL DB名 | `mastodon_production` |
+| PostgreSQL パスワード | `ohagi` |
+
+また、以下のパスに設定ファイルをコピーします。
+
+```
+# aptのソース
+/etc/apt/sources.list.d/nodesource.list
+/etc/apt/sources.list.d/postgresql.list
+
+# 新しく作成するユーザー
+mastodon    <-- sudo su - mastodon でアクセスする。パスワード設定なし
+
+# MastodonのNginx設定ファイル
+/etc/nginx/sites-available/mastodon
+
+# systemdサービス
+mastodon-web.service
+mastodon-streaming.service
+mastodon-streaming@.service   <-- 普段は使わない
+mastodon-sidekiq.service
+```
+
 まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。これは推奨ではなく必須です。
 
 次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。
@@ -48,4 +75,72 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastod
   cd ~/live
   chmod +x install/setup3.sh
   install/setup3.sh
+```
+
+このスクリプトの途中で`Error running install script for optional dependency: "/home/mastodon/live/node_modules/bufferutil"`というエラーが出ますが、無視して構いません。気になる方はここで調べて自力で直しても大丈夫です。
+
+これが終わったら早速セットアップといきたいのですが、その前にPostgresSQLの`mastodon`アカウントのパスワードを変更したい人はいったん`root`ユーザーに戻って、以下のコマンドを実行してください。
+
+```
+sudo -u postgres psql << EOF
+  ALTER USER mastodon WITH PASSWORD 'ohagi';
+EOF
+```
+
+Mastodonの初期セットアップは、下記コマンドより実行できます。途中で設定に失敗した場合は最初からやり直す必要が発生するので、自動インストールスクリプトに以下のコマンドは含めていません。
+
+```
+RAILS_ENV=production bundle exec rake mastodon:setup
+```
+
+また、このセットアップの最後にアセットのプリコンパイルが発生するのですが、スペックの低い端末だと途中で落ちる／応答しなくなる／内部で処理は終わってるはずなのに制御が戻らないなどの問題が発生することがあります。その場合は以下のコマンドを入力して再度プリコンパイルを試してください。
+
+```
+RAILS_ENV=production bin/rails assets:precompile
+```
+
+そのあとは必要に応じてcertbotの設定を行います。下記のコマンドを実行する前に、ドメインのDNS設定を完了させてください。
+
+```
+sudo cp /home/mastodon/live/dist/nginx-before-certbot.conf /etc/nginx/sites-available/mastodon
+sudo vi /etc/nginx/sites-available/mastodon
+
+# example.com を自分のドメインに置き換える
+
+sudo nginx reload
+certbot --nginx -d example.com
+
+sudo cp /home/mastodon/live/dist/nginx.conf /etc/nginx/sites-available/mastodon
+sudo vi /etc/nginx/sites-available/mastodon
+
+# example.com を自分のドメインに置き換える
+# SSL証明書ファイル設定のコメントを外す
+
+sudo nginx reload
+```
+
+以上まで終わったら、Mastodonを起動します。これであなたのドメインからMastodonにアクセスできます。
+
+```
+systemctl enable --now mastodon-web mastodon-sidekiq mastodon-streaming
+```
+
+### ElasticSearchのインストール（任意）
+
+下記に説明があります。
+https://docs.joinmastodon.org/admin/elasticsearch/
+https://github.com/kmycode/mastodon/blob/kb_development/INSTALL.md
+
+### 環境設定をもっと細かく設定する（任意）
+
+https://docs.joinmastodon.org/admin/config/
+
+### 画像の置き場所をローカルではなくS3などのクラウドストレージにする（任意）
+
+https://docs.joinmastodon.org/admin/optional/object-storage/
+
+### おはぎと話す（任意）
+
+```
+RAILS_ENV=production bin/tootctl ohagi good
 ```

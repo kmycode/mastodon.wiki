@@ -67,19 +67,19 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastod
 上記スクリプトの実行が終了したあとは、下記コマンドを入力します。
 
 ```
-  sudo su - mastodon
-  ./setup2.sh
+sudo su - mastodon
+./setup2.sh
 ```
 
 ```
-  exec bash
-  exit
-  sudo /home/mastodon/setup3.sh
+exec bash
+exit
+sudo /home/mastodon/setup3.sh
 ```
 
 ```
-  sudo su - mastodon
-  ./setup4.sh
+sudo su - mastodon
+./setup4.sh
 ```
 
 このスクリプトの途中で`Error running install script for optional dependency: "/home/mastodon/live/node_modules/bufferutil"`というエラーが出ますが、無視して構いません。気になる方はここで調べて自力で直しても大丈夫です。  

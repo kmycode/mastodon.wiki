@@ -36,7 +36,7 @@ kmyblueでは上記本家Mastodonのドキュメントに掲載されている�
 /etc/apt/sources.list.d/postgresql.list
 
 # 新しく作成するユーザー
-mastodon    <-- sudo su - mastodon でアクセスする。パスワード設定なし
+mastodon    <-- sudo su - mastodon でアクセスし、exitでrootに戻る
 
 # MastodonのNginx設定ファイル
 /etc/nginx/sites-available/mastodon
@@ -44,7 +44,7 @@ mastodon    <-- sudo su - mastodon でアクセスする。パスワード設定
 # systemdサービス
 mastodon-web.service
 mastodon-streaming.service
-mastodon-streaming@.service   <-- 普段は使わない
+mastodon-streaming@.service   <-- 普段は手打ちで使わないが、コピーの必要あり
 mastodon-sidekiq.service
 ```
 
@@ -68,18 +68,18 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastod
 
 ```
   sudo su - mastodon
-  cd live
-  chmod +x install/setup2.sh
-  install/setup2.sh
+  ./setup2.sh
 ```
-
-それが終わったあとは、以下を入力します。
 
 ```
   exec bash
-  cd ~/live
-  chmod +x install/setup3.sh
-  install/setup3.sh
+  exit
+  sudo /home/mastodon/setup3.sh
+```
+
+```
+  sudo su - mastodon
+  ./setup4.sh
 ```
 
 このスクリプトの途中で`Error running install script for optional dependency: "/home/mastodon/live/node_modules/bufferutil"`というエラーが出ますが、無視して構いません。気になる方はここで調べて自力で直しても大丈夫です。  

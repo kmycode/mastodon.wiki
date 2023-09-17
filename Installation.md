@@ -238,7 +238,7 @@ https://hyper-text.org/archives/2017/04/mastodon-instance-with-amazon-s3.shtml
 - AWS S3では、セキュリティ上の理由で非推奨な設定項目を変更する必要があります。料金の関係でCloudFrontとの連携の検討をお勧めします（保存場所そのままでURLだけ変更するならいつでも大丈夫です）
 - Wasabiは[設定が面倒です](https://blog.noellabo.jp/entry/wasabi-public-access)
 
-ちなみに上記で案内したセットアップ方法ですと、Ubuntu 20.04だとAVIFという画像フォーマットは正常に取り扱えません。ご注意ください。
+ちなみに上記で案内したセットアップ方法ですと、Ubuntu 20.04だとAVIFという画像フォーマットは正常に取り扱えません。[こちらの記事を確認の上、ImageMagickを7に上げることを検討してください]。
 
 ### サーバーの初期設定、Cronの設定を行う
 

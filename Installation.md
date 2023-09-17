@@ -203,6 +203,18 @@ https://docs.joinmastodon.org/admin/setup/
 RAILS_ENV=production bin/tootctl ohagi good
 ```
 
+### サーバーのログを確認する（任意）
+
+エラーが出るなどした場合は、以下よりログを確認できます。Web画面上でエラー画面が表示される／Web操作時に画面左下にエラーが表示される場合は`mastodon-web`、他サーバーへの投稿の配信がおかしい／他サーバーからの投稿が表示されない／検索できないなどの場合は`mastodon-sidekiq`を見ます。
+
+```
+journalctl -r -u mastodon-web
+journalctl -r -u mastodon-sidekiq
+journalctl -r -u mastodon-streaming
+```
+
+ユーザー設定画面でも「Sidekiq」という項目があり、そこからバックエンドタスクの状況を簡単に確認できます。
+
 ### Mastodon（kmyblue）を新しいバージョンにアップデートする
 
 ```

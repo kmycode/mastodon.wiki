@@ -177,8 +177,56 @@ https://docs.joinmastodon.org/admin/config/
 
 https://docs.joinmastodon.org/admin/optional/object-storage/
 
+### サーバーの初期設定、Cronの設定を行う
+
+https://docs.joinmastodon.org/admin/setup/
+
 ### おはぎと話す（任意）
 
 ```
 RAILS_ENV=production bin/tootctl ohagi good
+```
+
+### Mastodon（kmyblue）を新しいバージョンにアップデートする
+
+```
+sudo su - mastodon
+cd live
+git fetch --tags
+
+# LTSをアップデートしたい場合、バージョン名の後に「-lts」がつきます
+git checkout kb5.0-lts
+
+# LTSではない最新バージョンにアップデートしたい場合
+git checkout kb6.0
+
+# なんかエラーが出る時はこれを試してから再チャレンジ
+git reset --hard @
+```
+
+上で新しくなるのはソースコードだけです。サーバーの再起動、場合によってはライブラリのアップデートやアセットのプリコンパイルが必要です。[リリースノート](https://github.com/kmycode/mastodon/releases)も参照して、必要な作業を特定してください。
+
+以下、アップデート作業で使用する代表的なコマンドです。これ以外にも別途、リリースノートでコマンドが指定されている場合があります。
+
+```
+# Rubyパッケージアップデート
+bundle intall
+
+# JSパッケージアップデート
+yarn install
+
+# DBマイグレーション
+RAILS_ENV=production bin/rails db:migrate
+
+# プリコンパイル
+# うまくいかない場合（エラーは出ないのにWeb表示が崩れる）はclobberしてからprecompile
+# それでもうまくいかない場合はsudo systemctl stop mastodon-webしてから試す
+# それでもうまくいかない場合はサーバーOSを再起動してから試す
+RAILS_ENV=production bin/rails assets:clobber # プリコンパイルがうまくいかない場合
+RAILS_ENV=production bin/rails assets:precompile
+
+# サーバー再起動
+sudo systemctl restart mastodon-web
+sudo systemctl restart mastodon-streaming
+sudo systemctl restart mastodon-sidekiq
 ```

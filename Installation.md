@@ -191,7 +191,16 @@ https://docs.joinmastodon.org/admin/config/
 
 ### 画像の置き場所をローカルではなくS3などのクラウドストレージにする（任意）
 
+任意となっていますが、下記に当てはまる場合は**Mastodonサーバーを公開する前に**最初から設定すべきです。
+
+- 将来的に人の多いサーバーにするつもりがある（SidekiqをWebとは別のサーバーに分離するかもしれない）
+- Webサーバーのストレージ容量に上限がある（例えば100GBは少ない方です）
+
+設定手順はこちらを見てください。  
 https://docs.joinmastodon.org/admin/optional/object-storage/
+
+こちらなどのサイトも参考になります。  
+https://hyper-text.org/archives/2017/04/mastodon-instance-with-amazon-s3.shtml
 
 ### サーバーの初期設定、Cronの設定を行う
 

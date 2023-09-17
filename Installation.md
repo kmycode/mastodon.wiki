@@ -83,11 +83,6 @@ sudo su - mastodon
 ```
 
 このスクリプトの途中で`Error running install script for optional dependency: "/home/mastodon/live/node_modules/bufferutil"`というエラーが出ますが、無視して構いません。気になる方はここで調べて自力で直しても大丈夫です。  
-スクリプトの実行が終わったら、シェルスクリプトの実行権限変更がgitの変更になってしまうため、以下コマンドで取り消しておきます。
-
-```
-git reset --hard @
-```
 
 これが終わったら早速セットアップといきたいのですが、その前にPostgresSQLの`mastodon`アカウントのパスワードを変更したい人はいったん`root`ユーザーに戻って、以下のコマンドを実行してください。
 
@@ -103,7 +98,7 @@ Mastodonの初期セットアップは、下記コマンドより実行できま
 RAILS_ENV=production bundle exec rake mastodon:setup
 ```
 
-また、このセットアップの最後にアセットのプリコンパイルが発生するのですが、スペックの低い端末だと途中で落ちる／応答しなくなる／内部で処理は終わってるはずなのに制御が戻らないなどの問題が発生することがあります。その場合は以下のコマンドを入力して再度プリコンパイルを試してください。
+また、このセットアップの最後にアセットのプリコンパイルが発生するのですが、スペックの低い端末だと途中で落ちる／応答しなくなる／内部で処理は終わってるはずなのに制御が戻らないなどの問題が発生することがあります。その場合は以下のコマンドを入力して再度プリコンパイルを試してください。最初のプリコンパイルが成功した場合は実行しなくて大丈夫です。
 
 ```
 RAILS_ENV=production bin/rails assets:precompile
@@ -134,6 +129,16 @@ sudo nginx reload
 ```
 systemctl enable --now mastodon-web mastodon-sidekiq mastodon-streaming
 ```
+
+基本設定はここまでです。お疲れさまでした。  
+なお真っ黒な画面が表示されるだけの場合はアセットのプリコンパイルに失敗している可能性がありますので、以下コマンドをお試しください。
+
+```
+RAILS_ENV=production bin/rails assets:clobber
+RAILS_ENV=production bin/rails assets:precompile
+```
+
+以降、`bin/rails`や`bundle`などを実行する時は、`sudo su - mastodon`で実行ユーザーを`mastodon`にしたうえで、カレントディレクトリを`live`に変更してください。
 
 ### ElasticSearchのインストール（任意）
 

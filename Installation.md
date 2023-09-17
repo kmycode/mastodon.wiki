@@ -194,7 +194,7 @@ https://docs.joinmastodon.org/admin/config/
 任意となっていますが、下記に当てはまる場合は**Mastodonサーバーを公開する前に**最初から設定すべきです。
 
 - 将来的に人の多いサーバーにするつもりがある（SidekiqをWebとは別のサーバーに分離するかもしれない）
-- Webサーバーのストレージ容量に上限がある（例えば100GBは少ない方です）
+- Webサーバーのストレージ容量に上限がある（例えば100GBは、１人でも大量のアカウントをリモートフォローする／連合リレーに参加することを考えると、少ない方です）
 
 設定手順はこちらを見てください。  
 https://docs.joinmastodon.org/admin/optional/object-storage/

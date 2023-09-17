@@ -142,7 +142,7 @@ sudo cp /home/mastodon/live/dist/nginx.conf /etc/nginx/sites-available/mastodon
 sudo vi /etc/nginx/sites-available/mastodon
 
 # example.com を自分のドメインに置き換える
-# SSL証明書ファイル設定のコメントを外す
+# SSL証明書ファイル設定（２行）のコメントを外してドメインを置き換える
 
 sudo nginx reload
 ```

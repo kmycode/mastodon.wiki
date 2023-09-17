@@ -126,7 +126,8 @@ RAILS_ENV=production bundle exec rake mastodon:setup
 RAILS_ENV=production bin/rails assets:precompile
 ```
 
-そのあとは必要に応じてcertbotの設定を行います。下記のコマンドを実行する前に、ドメインのDNS設定を完了させてください。
+そのあとは必要に応じてcertbotの設定を行います。HTTPS接続できるようSSL証明書を作成する作業になります。すでにSSL証明書用意できてるよというつよつよの方はこの手順をスキップして、Nginxの設定をいい感じにして再起動、Mastoodnサーバーの起動までいってください。  
+下記のコマンドを実行する前に、あらかじめドメインのDNS設定を完了させてください。
 
 ```
 sudo cp /home/mastodon/live/dist/nginx-before-certbot.conf /etc/nginx/sites-available/mastodon
@@ -165,7 +166,9 @@ RAILS_ENV=production bin/rails assets:clobber
 RAILS_ENV=production bin/rails assets:precompile
 ```
 
-### ElasticSearchのインストール（任意）
+### ElasticSearch（全文検索エンジン）のインストール（任意）
+
+全文検索を行うには、ElasticSearchサーバーが必要です。ここではMastodonと同じ端末にインストールする方法を案内しますが、別々のサーバーにしたほうがいいです。`search deploy`という作業は必要ですが、いつでもサーバーを変更することはできます。
 
 kmyblueでは、Sudachiプラグインを『指定された方法で（Sudachiドキュメントと異なる方法で）』インストールしないと動作しません。ElasticSearchインストール→Sudachiインストール→Mastodonサーバー設定変更、の順番で行います。
 

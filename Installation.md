@@ -183,17 +183,7 @@ Sudachiインストール終了後、追加で/etc/elasticsearch/sudachi/config.
 }
 ```
 
-作業が終わったらMastodonサーバーとの疎通確認のために、以下のコマンドを試してみてください。
-
-```
-RAILS_ENV=production bin/tootctl search deploy
-
-# 早く確認を終わらせたい場合
-RAILS_ENV=production bin/tootctl search deploy --only statuses
-
-# 取り込める限り全部のデータを取り込みたい場合（時間がかかります）
-RAILS_ENV=production bin/tootctl search deploy --full true
-```
+Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は、検索機能を通して試します。
 
 ### 環境設定をもっと細かく設定する（任意）
 

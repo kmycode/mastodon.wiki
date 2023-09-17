@@ -204,6 +204,8 @@ https://hyper-text.org/archives/2017/04/mastodon-instance-with-amazon-s3.shtml
 
 きちんと設定したつもりでも画像がアップロードできないトラブルが起きやすいので、Webサーバーを起動して一度アップロードを試してください。`journalctl -r -u mastodon-web`でエラー内容を確認してください。特にAWS S3では、セキュリティ上の理由で非推奨な設定項目を変更する必要があります。
 
+ちなみに上記で案内したセットアップ方法ですと、Ubuntu 20.04だとAVIFという画像フォーマットは正常に取り扱えません。ご注意ください。
+
 ### サーバーの初期設定、Cronの設定を行う
 
 https://docs.joinmastodon.org/admin/setup/

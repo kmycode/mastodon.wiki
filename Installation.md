@@ -202,7 +202,10 @@ https://docs.joinmastodon.org/admin/optional/object-storage/
 こちらなどのサイトも参考になります。  
 https://hyper-text.org/archives/2017/04/mastodon-instance-with-amazon-s3.shtml
 
-きちんと設定したつもりでも画像がアップロードできないトラブルが起きやすいので、Webサーバーを起動して一度アップロードを試してください。`journalctl -r -u mastodon-web`でエラー内容を確認してください。特にAWS S3では、セキュリティ上の理由で非推奨な設定項目を変更する必要があります。
+きちんと設定したつもりでも画像がアップロードできないトラブルが起きやすいので、Webサーバーを起動して一度アップロードを試してください。`journalctl -r -u mastodon-web`でエラー内容を確認してください。特に以下のストレージでは気をつけてください。その他のストレージにも注意点があるかもしれません。
+
+- AWS S3では、セキュリティ上の理由で非推奨な設定項目を変更する必要があります
+- Wasabiは[設定が面倒です](https://blog.noellabo.jp/entry/wasabi-public-access)
 
 ちなみに上記で案内したセットアップ方法ですと、Ubuntu 20.04だとAVIFという画像フォーマットは正常に取り扱えません。ご注意ください。
 

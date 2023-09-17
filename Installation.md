@@ -165,9 +165,22 @@ RAILS_ENV=production bin/rails assets:precompile
 
 ### ElasticSearchのインストール（任意）
 
-下記に説明があります。
-https://docs.joinmastodon.org/admin/elasticsearch/
+kmyblueでは、Sudachiプラグインを『指定された方法で（Sudachiドキュメントと異なる方法で）』インストールしないと動作しません。下記２つのドキュメントを両方確認してください。ElasticSearchインストール→Sudachiインストール→Mastodonサーバー設定変更、の順番で行います。
+
+https://docs.joinmastodon.org/admin/elasticsearch/  
 https://github.com/kmycode/mastodon/blob/kb_development/INSTALL.md
+
+作業が終わったらMastodonサーバーとの疎通確認のために、以下のコマンドを試してみてください。
+
+```
+RAILS_ENV=production bin/tootctl search deploy
+
+# 早く確認を終わらせたい場合
+RAILS_ENV=production bin/tootctl search deploy --only statuses
+
+# 取り込める限り全部のデータを取り込みたい場合（時間がかかります）
+RAILS_ENV=production bin/tootctl search deploy --full true
+```
 
 ### 環境設定をもっと細かく設定する（任意）
 

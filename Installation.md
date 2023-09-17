@@ -165,10 +165,23 @@ RAILS_ENV=production bin/rails assets:precompile
 
 ### ElasticSearchのインストール（任意）
 
-kmyblueでは、Sudachiプラグインを『指定された方法で（Sudachiドキュメントと異なる方法で）』インストールしないと動作しません。下記２つのドキュメントを両方確認してください。ElasticSearchインストール→Sudachiインストール→Mastodonサーバー設定変更、の順番で行います。
+kmyblueでは、Sudachiプラグインを『指定された方法で（Sudachiドキュメントと異なる方法で）』インストールしないと動作しません。ElasticSearchインストール→Sudachiインストール→Mastodonサーバー設定変更、の順番で行います。
 
-https://docs.joinmastodon.org/admin/elasticsearch/  
-https://github.com/kmycode/mastodon/blob/kb_development/INSTALL.md
+ElasticSearchのインストール方法、サーバー設定変更方法（サーバー再起動はちょっと待って）  
+https://docs.joinmastodon.org/admin/elasticsearch/
+
+インストール終わったら、下記URLの説明を見てElasticSearchにSudachiプラグインを追加してください。Sudachiプラグインは、ElasticSearchのバージョンによってダウンロードするファイルが分かれていますので、必ずお手元のElasticSearchのバージョンを確認して最適なファイルをダウンロードしてください。対応するバージョンがない場合もありますが、その時は[ElasticSearchのバージョンを下げます](https://zenn.dev/moru3_48/articles/f5a53e53e6b98f)。  
+手順書と異なる点として、辞書ファイル（sudachi dictionary archive）は`/etc/elasticsearch/sudachi`に格納してください。
+
+https://github.com/WorksApplications/elasticsearch-sudachi
+
+Sudachiインストール終了後、追加で/etc/elasticsearch/sudachi/config.jsonに下記を記述して保存してください。system_full.dicを使用する場合は適宜systemDictプロパティの内容を置き換えてください。
+
+```json
+{
+  "systemDict": "system_core.dic"
+}
+```
 
 作業が終わったらMastodonサーバーとの疎通確認のために、以下のコマンドを試してみてください。
 

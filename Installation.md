@@ -102,7 +102,7 @@ sudo su - mastodon
 ./setup4.sh
 ```
 
-このスクリプトの途中で`Error running install script for optional dependency: "/home/mastodon/live/node_modules/bufferutil"`というエラーが出ますが、無視して構いません。気になる方はここで調べて自力で直しても大丈夫です。  
+このスクリプトの途中で`bufferutil`、'utf8-validate'のインストールでエラーが出る可能性があります。今回のスクリプトでは当該エラーは修正しているので大丈夫かと思いますが、万が一エラーが出た場合も無視して構いません。気になる方は自力で直しても大丈夫です。  
 
 これが終わったら早速セットアップといきたいのですが、その前にPostgresSQLの`mastodon`アカウントのパスワードを変更したい人はいったん`root`ユーザーに戻って、以下のコマンドを実行してください。
 

@@ -68,10 +68,9 @@ mastodon-sidekiq.service
 
 まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。これは推奨ではなく必須です。
 
-次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。
+次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。URLにバージョン番号が入ってますがこれはスクリプトのバージョンであり、必ずこのバージョンのkmyblueがインストールされるというわけではないです。最新かLTSかは後で選べます。
 
 ```
-# URLに5.0が入ってますが、必ずkmyblue v5.0がインストールされるというわけではないです
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
 ```
 

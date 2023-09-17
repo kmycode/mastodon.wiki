@@ -71,7 +71,8 @@ mastodon-sidekiq.service
 次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。
 
 ```
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/setup1.sh)"
+# URLに5.0が入ってますが、必ずkmyblue v5.0がインストールされるというわけではないです
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
 ```
 
 このシェルスクリプトの実行には時間がかかります。放置していいものではなく、実行途中で何度かユーザーの確認を求める画面が出ることがあります。私が確認したものは、全画面紫色のものが複数回、`mastodon`というユーザーを作成するときのユーザー情報入力です。基本的には全部何も入力・変更せずEnterで構いません。

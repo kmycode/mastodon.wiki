@@ -99,6 +99,8 @@ Mastodonの初期セットアップは、下記コマンドより実行できま
 RAILS_ENV=production bundle exec rake mastodon:setup
 ```
 
+初期設定の最後でadminユーザーを作成しますか？と聞かれるので作ってください。もし作らなかった場合は、別途`RAILS_ENV=production bin/tootctl accounts create alice --email mail@example.com --role Owner --confirmed`で作る必要があります。
+
 また、このセットアップの最後にアセットのプリコンパイルが発生するのですが、スペックの低い端末だと途中で落ちる／応答しなくなる／内部で処理は終わってるはずなのに制御が戻らないなどの問題が発生することがあります。その場合は以下のコマンドを入力して再度プリコンパイルを試してください。最初のプリコンパイルが成功した場合は実行しなくて大丈夫です。
 
 ```

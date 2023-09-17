@@ -67,10 +67,10 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastod
 sudo su - mastodon
 
 # [推奨] LTS（比較的安定版）を使う場合
-./setup2.sh lts
+./setup2.sh
 
 # 最新バージョンを取り込む場合
-./setup2.sh
+./setup2.sh newest
 
 # [非推奨] kb_developmentの最新コミットを取り込む場合（開発用）
 ./setup2.sh debug

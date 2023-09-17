@@ -56,15 +56,7 @@ mastodon-sidekiq.service
 次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。
 
 ```
-# LTS（比較的安定版）をインストールする場合
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_lts/install/setup1.sh)"
-
-# 最新バージョンをインストールする場合
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/setup1.sh)"
-
-# [参考] バージョンによらずkb_developmentの最新コミットをインストールする場合（デバッグ用）
-# 最新バージョンのインストールと手順は同じ
-# setup2.shを実行する時に「newest」パラメータをつける
 ```
 
 このシェルスクリプトの実行には時間がかかります。放置していいものではなく、実行途中で何度かユーザーの確認を求める画面が出ることがあります。私が確認したものは、全画面紫色のものが複数回、`mastodon`というユーザーを作成するときのユーザー情報入力です。基本的には全部何も入力・変更せずEnterで構いません。
@@ -74,11 +66,14 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastod
 ```
 sudo su - mastodon
 
-# リリースされたバージョンを取り込む場合
+# [推奨] LTS（比較的安定版）を使う場合
+./setup2.sh lts
+
+# 最新バージョンを取り込む場合
 ./setup2.sh
 
-# [非推奨] kb_developmentの最新コミットを取り込む場合
-./setup2.sh newest
+# [非推奨] kb_developmentの最新コミットを取り込む場合（開発用）
+./setup2.sh debug
 ```
 
 ```

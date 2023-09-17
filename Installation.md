@@ -105,8 +105,6 @@ sudo su - mastodon
 ./setup4.sh
 ```
 
-このスクリプトの途中で`bufferutil`、'utf8-validate'のインストールでエラーが出る可能性があります。今回のスクリプトでは当該エラーは修正しているので大丈夫かと思いますが、万が一エラーが出た場合も無視して構いません。気になる方は自力で直しても大丈夫です。  
-
 これが終わったら早速セットアップといきたいのですが、その前にPostgresSQLの`mastodon`アカウントのパスワードを変更したい人はいったん`root`ユーザーに戻って、以下のコマンドを実行してください。
 
 ```
@@ -123,13 +121,15 @@ cd live
 RAILS_ENV=production bundle exec rake mastodon:setup
 ```
 
-初期設定の最後でadminユーザーを作成しますか？と聞かれるので作ってください。もし作らなかった場合は、別途`RAILS_ENV=production bin/tootctl accounts create alice --email mail@example.com --role Owner --confirmed`で作る必要があります。その場合、`admin`や`info`など一部の予約されたIDは使用できません。
+PostgreSQLやRedisの接続情報は、すでに画面内に表示されているはずです。各種設定項目を入力したあと、以下の３つの作業があります。３つとも「やりますか？」と聞かれますが、初回なので必ず行ってください。
 
-また、このセットアップの最後にアセットのプリコンパイルが発生するのですが、スペックの低い端末だと途中で落ちる／応答しなくなる／内部で処理は終わってるはずなのに制御が戻らないなどの問題が発生することがあります。その場合は以下のコマンドを入力して再度プリコンパイルを試してください。最初のプリコンパイルが成功した場合は実行しなくて大丈夫です。
-
-```
-RAILS_ENV=production bin/rails assets:precompile
-```
+- データベースの初期化
+  - 間違っていいえを選択した場合、`RAILS_ENV=production bin/rails db:setup`で行ってください
+- 初期アカウントの作成
+  - 間違っていいえを選択した場合、`RAILS_ENV=production bin/tootctl accounts create alice --email mail@example.com --role Owner --confirmed`で行ってください。なおその場合、`admin`や`info`など一部の予約されたIDは使用できません（逆に言うと`admin`でアカウント作りたければこの初期設定が唯一のチャンスです）
+- アセットのプリコンパイル
+  - Webクライアント用のJavaScriptファイルをあらかじめ作る仕組みです
+  - 間違っていいえを選択した場合、または失敗した場合、`RAILS_ENV=production bin/rails assets:precompile`で行ってください
 
 そのあとは必要に応じてcertbotの設定を行います。HTTPS接続できるようSSL証明書を作成する作業になります。すでにSSL証明書用意できてるよというつよつよの方はこの手順をスキップして、Nginxの設定をいい感じにして再起動、Mastoodnサーバーの起動までいってください。  
 下記のコマンドを実行する前に、あらかじめドメインのDNS設定を完了させてください。
@@ -287,4 +287,31 @@ RAILS_ENV=production bin/rails assets:precompile
 sudo systemctl restart mastodon-web
 sudo systemctl restart mastodon-streaming
 sudo systemctl restart mastodon-sidekiq
+```
+
+また、以下にそうそう使わないコマンドを置いておきます。
+
+```
+# アップデート後、Webの表示がおかしい時に確認する
+journalctl -r -u mastodon-web
+
+# アップデート後、Sidekiqでエラーが出る時に確認する
+# エラー自体は、管理者のユーザー設定画面のメニューに「Sidekiq」が出るので、そこから調べることができます
+journalctl -r -u mastodon-sidekiq
+
+# 動作がおかしい時、変なエラーが出る時、いっぺん試してみる
+RAILS_ENV=production bin/rails cache clear
+
+# 検索機能の変更を伴うアップデートの時
+# ElasticSearchサーバーを移転した時
+RAILS_ENV=production bin/rails search deploy
+
+# 以下は、kmyblue独自機能である検索許可を考慮した上で、
+# 本家Mastodonよりも広い範囲の投稿を取り込みます。
+# ただし処理に非常に時間がかかります。
+# 必要に応じて「--from 2023-09-01 --to 2023-09-10」といったオプションを検討してください
+RAILS_ENV=production bin/rails search deploy --full true
+
+# yarn installでbufferutil、utf-8-validateがエラーになる場合
+sudo npm update -g node-gyp
 ```

@@ -127,7 +127,7 @@ RAILS_ENV=production bin/rails assets:precompile
 ```
 
 そのあとは必要に応じてcertbotの設定を行います。HTTPS接続できるようSSL証明書を作成する作業になります。すでにSSL証明書用意できてるよというつよつよの方はこの手順をスキップして、Nginxの設定をいい感じにして再起動、Mastoodnサーバーの起動までいってください。  
-下記のコマンドを実行する前に、あらかじめドメインのDNS設定を完了させてください。
+下記のコマンドを実行する前に、あらかじめドメインのDNS設定を完了させ、またサーバーのファイアウォール設定をしている場合は80番・443番ポートが開いていることを確認してください（Amazon EC2の場合はファイアウォール設定がサーバーの外にあります）。
 
 ```
 sudo cp /home/mastodon/live/dist/nginx-before-certbot.conf /etc/nginx/sites-available/mastodon
@@ -159,12 +159,16 @@ systemctl enable --now mastodon-web mastodon-sidekiq mastodon-streaming
 
 #### Web表示時のトラブル
 
-真っ白な画面が表示される場合は、Nginxの設定などに失敗している可能性があります。真っ黒な画面が表示されるだけの場合はアセットのプリコンパイルに失敗している可能性がありますので、以下コマンドをお試しください。
+真っ白な画面が表示される場合は、Nginxの設定などに失敗している可能性があります。
+
+真っ黒な画面が表示されるだけの場合はアセットのプリコンパイルに失敗している可能性がありますので、以下コマンドをお試しください。
 
 ```
 RAILS_ENV=production bin/rails assets:clobber
 RAILS_ENV=production bin/rails assets:precompile
 ```
+
+ページそのものが表示されない場合、サーバーのファイアウォール設定も原因の可能性がありますので確認してください。Amazon EC2など、ファイアウォールの設定がサーバーの外にあってデフォルトで80番・443番ポートを閉じているものもあります。
 
 ### ElasticSearch（全文検索エンジン）のインストール（任意）
 

@@ -49,6 +49,19 @@ mastodon-streaming@.service   <-- 普段は手打ちで使わないが、コピ�
 mastodon-sidekiq.service
 ```
 
+設定ファイルは以下の場所に作成されます。ただしバージョンによってパスが変わる場合があります。
+
+```
+# Mastodon
+/home/mastodon/live/.env.production
+
+# PostgreSQL
+/etc/postgresql/16/main
+
+# Redis
+/etc/redis/redis.conf
+```
+
 #### インストール手順
 
 まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。これは推奨ではなく必須です。

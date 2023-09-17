@@ -39,6 +39,9 @@ kmyblueでは上記本家Mastodonのドキュメントに掲載されている�
 # 新しく作成するユーザー
 mastodon    <-- sudo su - mastodon でアクセスし、exitでrootに戻る
 
+# Mastodonリポジトリ
+/home/mastodon/live    <-- ユーザーmastodonで使う
+
 # MastodonのNginx設定ファイル
 /etc/nginx/sites-available/mastodon
 
@@ -49,12 +52,9 @@ mastodon-streaming@.service   <-- 普段は手打ちで使わないが、コピ�
 mastodon-sidekiq.service
 ```
 
-設定ファイルは以下の場所に作成されます。ただしバージョンによってパスが変わる場合があります。
+その他の設定ファイルは以下の場所に作成されます。ただしバージョンによってパスが変わる場合があります。
 
 ```
-# Mastodon
-/home/mastodon/live/.env.production
-
 # PostgreSQL
 /etc/postgresql/16/main
 

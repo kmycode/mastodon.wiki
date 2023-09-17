@@ -133,15 +133,18 @@ sudo nginx reload
 systemctl enable --now mastodon-web mastodon-sidekiq mastodon-streaming
 ```
 
-基本設定はここまでです。お疲れさまでした。  
-なお真っ黒な画面が表示されるだけの場合はアセットのプリコンパイルに失敗している可能性がありますので、以下コマンドをお試しください。
+基本設定はここまでです。お疲れさまでした。
+
+以降、`bin/rails`や`bundle`などを実行する時は、`sudo su - mastodon`で実行ユーザーを`mastodon`にしたうえで、カレントディレクトリを`live`に変更してください。
+
+#### Web表示時のトラブル
+
+真っ白な画面が表示される場合は、Nginxの設定などに失敗している可能性があります。真っ黒な画面が表示されるだけの場合はアセットのプリコンパイルに失敗している可能性がありますので、以下コマンドをお試しください。
 
 ```
 RAILS_ENV=production bin/rails assets:clobber
 RAILS_ENV=production bin/rails assets:precompile
 ```
-
-以降、`bin/rails`や`bundle`などを実行する時は、`sudo su - mastodon`で実行ユーザーを`mastodon`にしたうえで、カレントディレクトリを`live`に変更してください。
 
 ### ElasticSearchのインストール（任意）
 

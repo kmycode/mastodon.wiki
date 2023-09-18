@@ -201,7 +201,7 @@ RAILS_ENV=production bin/rails assets:precompile
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup-imagemagick-7.sh)"
 ```
 
-Misskeyの開発陣がAVIFを使いたがっているようですが、AVIFが扱えないとMisskeyから画像が流れてこなくなる可能性があります。AVIF画像アップロードできるかの確認をぜひおすすめします。
+Misskeyの開発陣がAVIFを使いたがっているようです。あちら側の言葉を文面通り受け取ると、Misskeyからの画像がPNGもJPGも関係なく全てAVIFに変換されて流れてくるようになるらしいです。つまりMisskeyからの画像が正常に認識されなくなる可能性があります。Ubuntu 22.04以外の方は上記スクリプトの実行、Ubuntu 22.04の方も最低でも自分のサーバーでAVIF画像をアップロードできるか、表示できるかの確認をぜひおすすめします。
 
 ### ElasticSearch（全文検索エンジン）のインストール（任意）
 

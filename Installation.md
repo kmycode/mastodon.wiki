@@ -260,6 +260,15 @@ https://docs.joinmastodon.org/admin/setup/
 RAILS_ENV=production bin/tootctl ohagi good
 ```
 
+### サーバーの負荷を減らす（任意）
+
+人が増えるとサーバーの負荷も上がります。人が増えても快適にサーバーを使えるようにするための設定例がここにあります。これに限らずMastodonの公式ドキュメントには有用な情報がたくさんあるので、読むことをお勧めします。  
+これらはMastodon公式ドキュメント通りにセットアップしたことを前提にしていますが、上記のセットアップ方法でも問題なく取り扱えます。
+
+https://docs.joinmastodon.org/admin/scaling/
+
+また、[pgTune](https://pgtune.leopard.in.ua/#/)というサイトを使ってPostgreSQLの設定を最適化することも可能です。
+
 ### サーバーのログを確認する（任意）
 
 エラーが出るなどした場合は、以下よりログを確認できます。Web画面上でエラー画面が表示される／Web操作時に画面左下にエラーが表示される場合は`mastodon-web`、他サーバーへの投稿の配信がおかしい／他サーバーからの投稿が表示されない／検索できないなどの場合は`mastodon-sidekiq`を見ます。

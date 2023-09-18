@@ -184,6 +184,7 @@ RAILS_ENV=production bin/rails assets:precompile
 これ以外にも必要な設定があるかもしれない／Cloudflareの仕様が変わってるかもしれないので、細かいところは申し訳ないですがご自身で調べてください。
 
 - **「SSL/TLS＞概要」の「お客様の SSL/TLS 暗号化モード」** - フル（厳密）英語：「Full (struct)」
+  - この設定を行うと、サーバー側にもSSL証明書が必要になります。上記の`certbot`設定で大丈夫です
 - **「SSL/TLS＞エッジ証明書」の「HTTPS の自動リライト」** - オフ
 - **「Speed＞最適化」の「コンテンツの最適化」の「Auto Minify」** - JavaScript、CSS、HTML、全てオフ
 - **「Caching＞Cache Rules」にルールを登録** - `/api/`で始まるすべての「URIパス」について、

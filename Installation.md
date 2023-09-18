@@ -192,6 +192,15 @@ RAILS_ENV=production bin/rails assets:precompile
 
 設定変更後はキャッシュのパージをおすすめします。
 
+### ImageMagick 7へのアップデート（任意）
+
+上記のセットアップスクリプトでは、ImageMagick 6がインストールされます。6では、一部環境でAVIFという画像フォーマットを扱うことはできません。Ubuntu 22.04＋ImageMagick 6なら扱えるという情報があったのでこのままにしているのですが（自分で試しても大丈夫だった）、気になる方はオプションで以下のスクリプトを実行することで、6から7にバージョンアップすることができます。  
+※上記手順でセットアップを行い、Mastodonや関連パッケージがインストールされていることが前提です。それ以外の環境で実行した場合、依存パッケージが足りないなどでエラーが出る可能性があります  
+
+```
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup-imagemagick-7.sh)"
+```
+
 ### ElasticSearch（全文検索エンジン）のインストール（任意）
 
 全文検索を行うには、ElasticSearchサーバーが必要です。ここではMastodonと同じ端末にインストールする方法を案内しますが、別々のサーバーにしたほうがいいです。`search deploy`という作業は必要ですが、いつでもサーバーを変更することはできます。

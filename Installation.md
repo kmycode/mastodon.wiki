@@ -336,6 +336,12 @@ journalctl -r -u mastodon-web
 # エラー自体は、管理者のユーザー設定画面のメニューに「Sidekiq」が出るので、そこから調べることができます
 journalctl -r -u mastodon-sidekiq
 
+# Rubyのバージョンアップ
+# たまにgitリポジトリのpullが必要だと言われることがあるので
+# その時は画面に書いてあるコマンドを実行する
+rbenv install 3.3.0
+rbenv global 3.3.0
+
 # 動作がおかしい時、変なエラーが出る時、いっぺん試してみる
 RAILS_ENV=production bin/rails cache clear
 

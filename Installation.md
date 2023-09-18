@@ -1,15 +1,42 @@
-## 初期環境からセットアップする
+# 本家Mastodonからkmyblueに変更する
+**本家Mastodonに戻すところまではサポートしていません。自己責任でお願いします。**また、一度データベースを本家Mastodonの状態にしておいて、後からkmyblue独自のテーブル定義で上書きして問題がないことも一応確認しておりますが、あくまで初期のまだサーバー開いてない・データがゼロの状態での確認です。実運用環境で問題が起きても自己責任となっておりますので、必ずバックアップはとってください。
 
-### 自力でセットアップ
+1. kmyblueのリリースノートに、kmyblueバージョンに対応した本家Mastodonのバージョンが記載されています。**あなたのMastodonがそれよりも新しい場合、そのままではマイグレーションが行えません**ので、kmyblueの新しいリリースが出るまで待ってください。またはLTSの使用を諦めるなど各種検討をお勧めします
+1. Gitのリモートにkmyblueを追加して、そのままフェッチ・チェックアウトしてください
+1. データベースのマイグレーションなどを行ってください
+
+```
+sudo systemctl stop mastodon-*
+
+# ここでgitのリモートにkmyblue追加して、フェッチ・チェックアウトする
+
+bundle install
+yarn install
+RAILS_ENV=production bin/rails db:migrate
+RAILS_ENV=production bin/rails assets:clobber
+RAILS_ENV=production bin/rails assets:precompile
+
+# ElasticSearchを使用する場合
+# --full true つければ他サーバーの投稿の大部分も取り込まれますが時間が非常にかかります
+# サーバー再起動の後の実施でも可ですが、検索時にエラーが発生する可能性あるため
+# 一時的に ES_ENABLED=false にすることをおすすめします
+RAILS_ENV=production bin/tootctl search deploy
+
+RAILS_ENV=production bin/tootctl cache clear
+sudo systemctl start mastodon-web mastodon-streaming mastodon-sidekiq
+```
+
+# 初期環境からセットアップする
+
+## 自力でセットアップ
 kmyblueのセットアップ方法は、本家Mastodonとほとんど同じです。違うのはクローンするリポジトリが異なる点、`yarn install`のときの警告数、kmyblueの設定に問題がありアセットのプリコンパイルに失敗する場合がある点だけです。（※kmyblueの設定に問題がある時は、気付き次第改善します。アセットのプリコンパイルでエラーが出た時はご連絡ください）
 
 [Mastodon公式ドキュメント](https://docs.joinmastodon.org/admin/prerequisites/)に、セットアップ手順が丁寧に書かれています。現在このドキュメントはUbuntu 20.04 LTSを前提としていますが、22.04でもかなり参考になるはずです。  
 この通りにすれば絶対うまくいくというわけではありませんが（多くの場合、kmyblue特有の問題ではなく本家Mastodonでも同じ問題が発生します）、必ず助けになります。
 
-### 自動セットアップスクリプト
-Ubuntu 22.04 LTSの利用を前提としています。また動作確認はArm版で行っております。x64でも大体大丈夫かもしれません。
+## 自動セットアップスクリプト
+Ubuntu 22.04 LTSの利用を前提としています。また動作確認は主にArmで行っておりますが、x86でも一応確認しています。
 
-**【注意】これは9月17日時点で未完成です。最新版しか使えません。それでも実行したい人は自己責任でお願いします**  
 **【注意】ないと思いますがこのkmyblueをさらにフォークしたMastodonを使いたい場合、ならびにその他のフォーク・本家Mastodonをインストールしたい場合、特に案内がない限り以下の手順は使わないでください。kmyblueがインストールされてしまいます**
 
 kmyblueでは上記本家Mastodonのドキュメントに掲載されているコマンドを独自に改良（例：Node.js 16→20、Ruby 3.0.6→3.2.2など）したものをスクリプトにまとめています。以下にセットアップ方法を案内します。  
@@ -70,7 +97,7 @@ mastodon-sidekiq.service
 /etc/redis/redis.conf
 ```
 
-#### インストール手順
+### インストール手順
 
 まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。これは推奨ではなく必須です。
 
@@ -165,7 +192,7 @@ systemctl enable --now mastodon-web mastodon-sidekiq mastodon-streaming
 
 以降、`bin/rails`や`bundle`などを実行する時は、`sudo su - mastodon`で実行ユーザーを`mastodon`にしたうえで、カレントディレクトリを`live`に変更してください。
 
-#### Web表示時のトラブル
+### Web表示時のトラブル
 
 真っ白な画面が表示される場合は、Nginxの設定などに失敗している可能性があります。
 
@@ -178,7 +205,7 @@ RAILS_ENV=production bin/rails assets:precompile
 
 ページそのものが表示されない場合、サーバーのファイアウォール設定も原因の可能性がありますので確認してください。Amazon EC2など、ファイアウォールの設定がサーバーの外にあってデフォルトで80番・443番ポートを閉じているものもあります。
 
-#### Cloudflare連携時のトラブル
+### Cloudflare連携時のトラブル
 
 まず、CloudflareのDNS設定でプロキシをオフにして正常に表示されるか確認してください。正常ならCloudflareの問題です。
 
@@ -195,7 +222,7 @@ RAILS_ENV=production bin/rails assets:precompile
 
 設定変更後はキャッシュのパージをおすすめします。
 
-### ImageMagick 7へのアップデート（任意）
+## ImageMagick 7へのアップデート（任意）
 
 上記のセットアップスクリプトでは、ImageMagick 6がインストールされます。6では、一部環境でAVIFという画像フォーマットを扱うことはできません。Ubuntu 22.04＋ImageMagick 6なら扱えるという情報があったのでこのままにしているのですが（自分で試しても大丈夫だった）、気になる方はオプションで以下のスクリプトを実行することで、6から7にバージョンアップすることができます。  
 ※上記手順でセットアップを行い、Mastodonや関連パッケージがインストールされていることが前提です。それ以外の環境で実行した場合、依存パッケージが足りないなどでエラーが出る可能性があります  
@@ -204,9 +231,16 @@ RAILS_ENV=production bin/rails assets:precompile
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup-imagemagick-7.sh)"
 ```
 
+インストールに失敗した場合は、以下のコマンドでいったん挽回できます。
+
+```
+rm -rf ImageMagick
+sudo apt install imagemagick
+```
+
 Misskeyの開発陣がAVIFを使いたがっているようです。あちら側の言葉を文面通り受け取ると、Misskeyからの画像がPNGもJPGも関係なく全てAVIFに変換されて流れてくるようになるらしいです。つまりMisskeyからの画像が正常に認識されなくなる可能性があります。Ubuntu 22.04以外の方は上記スクリプトの実行、Ubuntu 22.04の方も最低でも自分のサーバーでAVIF画像をアップロードできるか、表示できるかの確認をぜひおすすめします。
 
-### ElasticSearch（全文検索エンジン）のインストール（任意）
+## ElasticSearch（全文検索エンジン）のインストール（任意）
 
 全文検索を行うには、ElasticSearchサーバーが必要です。ここではMastodonと同じ端末にインストールする方法を案内しますが、別々のサーバーにしたほうがいいです。`search deploy`という作業は必要ですが、いつでもサーバーを変更することはできます。
 
@@ -230,11 +264,11 @@ Sudachiインストール終了後、追加で/etc/elasticsearch/sudachi/config.
 
 Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は、検索機能を通して試します。
 
-### 環境設定をもっと細かく設定する（任意）
+## 環境設定をもっと細かく設定する（任意）
 
 https://docs.joinmastodon.org/admin/config/
 
-### 画像の置き場所をローカルではなくS3などのクラウドストレージにする（任意）
+## 画像の置き場所をローカルではなくS3などのクラウドストレージにする（任意）
 
 任意となっていますが、下記に当てはまる場合は**Mastodonサーバーを公開する前に**最初から設定すべきです。
 
@@ -252,17 +286,17 @@ https://hyper-text.org/archives/2017/04/mastodon-instance-with-amazon-s3.shtml
 - AWS S3では、セキュリティ上の理由で非推奨な設定項目を変更する必要があります。料金の関係でCloudFrontとの連携の検討をお勧めします（保存場所そのままでURLだけ変更するならいつでも大丈夫です）
 - Wasabiは[設定が面倒です](https://blog.noellabo.jp/entry/wasabi-public-access)
 
-### サーバーの初期設定、Cronの設定を行う
+## サーバーの初期設定、Cronの設定を行う
 
 https://docs.joinmastodon.org/admin/setup/
 
-### おはぎと話す（任意）
+## おはぎと話す（任意）
 
 ```
 RAILS_ENV=production bin/tootctl ohagi good
 ```
 
-### サーバーの負荷を減らす（任意）
+## サーバーの負荷を減らす（任意）
 
 人が増えるとサーバーの負荷も上がります。人が増えても快適にサーバーを使えるようにするための設定例がここにあります。これに限らずMastodonの公式ドキュメントには有用な情報がたくさんあるので、読むことをお勧めします。  
 これらはMastodon公式ドキュメント通りにセットアップしたことを前提にしていますが、上記のセットアップ方法でも問題なく取り扱えます。
@@ -271,7 +305,7 @@ https://docs.joinmastodon.org/admin/scaling/
 
 また、[pgTune](https://pgtune.leopard.in.ua/#/)というサイトを使ってPostgreSQLの設定を最適化することも可能です。
 
-### サーバーのログを確認する（任意）
+## サーバーのログを確認する（任意）
 
 エラーが出るなどした場合は、以下よりログを確認できます。Web画面上でエラー画面が表示される／Web操作時に画面左下にエラーが表示される場合は`mastodon-web`、他サーバーへの投稿の配信がおかしい／他サーバーからの投稿が表示されない／検索できないなどの場合は`mastodon-sidekiq`を見ます。
 

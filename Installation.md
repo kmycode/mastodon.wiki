@@ -201,6 +201,8 @@ RAILS_ENV=production bin/rails assets:precompile
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup-imagemagick-7.sh)"
 ```
 
+Misskeyの開発陣がAVIFを使いたがっているようですが、AVIFが扱えないとMisskeyから画像が流れてこなくなる可能性があります。AVIF画像アップロードできるかの確認をぜひおすすめします。
+
 ### ElasticSearch（全文検索エンジン）のインストール（任意）
 
 全文検索を行うには、ElasticSearchサーバーが必要です。ここではMastodonと同じ端末にインストールする方法を案内しますが、別々のサーバーにしたほうがいいです。`search deploy`という作業は必要ですが、いつでもサーバーを変更することはできます。

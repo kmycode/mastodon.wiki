@@ -1,3 +1,11 @@
+# 一般的な注意事項
+
+kmyblueは頻繁にバージョンアップを行います。
+
+- 本家Mastodonの開発中のバージョンを平然と取り込みます。バグが含まれていることがあります
+- 特に最新コミットでは、デバッグ用コードや、`kmy.blue`本番サーバーで動作確認を行うためのコードが含まれている場合があります。ブランチの最新コミットではなく最新タグを取り込むことを強くおすすめします
+- 安定したバージョンを使いたい場合は、LTSの利用を強くお勧めします。LTSはMastodon本家の安定版リリースのみをベースとしています。kmyblue独自機能追加はほとんど行わず、バグ修正や重要な仕様変更のみを取り込みます。以下のインストール手順でも、LTSのインストール方法が記載されています
+
 # 本家Mastodonからkmyblueに変更する
 **本家Mastodonに戻すところまではサポートしていません。自己責任でお願いします。** また、実運用環境の作業で問題が起きてデータ消失など発生しても自己責任となっておりますので、必ずバックアップはとってください。
 
@@ -25,6 +33,10 @@ RAILS_ENV=production bin/tootctl search deploy
 RAILS_ENV=production bin/tootctl cache clear
 sudo systemctl start mastodon-web mastodon-streaming mastodon-sidekiq
 ```
+
+## 必須ソフトウェアのバージョン
+
+Ruby、ElasticSearch、ImageMagick、PostgreSQLなど必須ソフトウェアのバージョンは、本家Mastodonに準じます。リリースノートに対応する本家Mastodonバージョンが記載されていますので、本家Mastodonのリリースノートから対応するバージョンを探して調べてください。
 
 # 初期環境からセットアップする
 

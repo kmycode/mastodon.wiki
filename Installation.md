@@ -165,6 +165,8 @@ cd live
 RAILS_ENV=production bundle exec rake mastodon:setup
 ```
 
+メールの送信設定でテストメールが届かなかった（設定に失敗した）場合、設定やり直したほうがいいです。代替手段はありません（`bundle rails c`使っていじる方法もありますがRubyの知識が必要なので省略）。
+
 PostgreSQLやRedisの接続情報は、すでに画面内に表示されているはずです。各種設定項目を入力したあと、以下の３つの作業があります。３つとも「やりますか？」と聞かれますが、初回なので必ず行ってください。
 
 - データベースの初期化
@@ -173,6 +175,7 @@ PostgreSQLやRedisの接続情報は、すでに画面内に表示されてい�
   - Webクライアント用のJavaScriptファイルをあらかじめ作る仕組みです
   - 間違っていいえを選択した場合、または失敗した場合、`RAILS_ENV=production bin/rails assets:precompile`で行ってください
 - 初期アカウントの作成
+  - アカウント作成時にパスワードが表示されるので忘れずにメモ。[パスワードなくした時に変更する手順はここから探してください](https://docs.joinmastodon.org/admin/tootctl/)
   - 間違っていいえを選択した場合、`RAILS_ENV=production bin/tootctl accounts create alice --email mail@example.com --role Owner --confirmed`で行ってください。なおその場合、`admin`や`info`など一部の予約されたIDは使用できません（逆に言うと`admin`でアカウント作りたければこの初期設定が唯一のチャンスです）
 
 そのあとは必要に応じてcertbotの設定を行います。HTTPS接続できるようSSL証明書を作成する作業になります。すでにSSL証明書用意できてるよというつよつよの方はこの手順をスキップして、Nginxの設定をいい感じにして再起動、Mastoodnサーバーの起動までいってください。  
@@ -302,7 +305,13 @@ https://hyper-text.org/archives/2017/04/mastodon-instance-with-amazon-s3.shtml
 
 ## サーバーの初期設定、Cronの設定を行う
 
+前半部分はサーバー立ち上げた時に真っ先に管理画面開いていろいろ確認するタイプの人間ならもう設定済だと思いますが、後半のCronの設定は確認してください（忘れても大体大丈夫かと）
+
 https://docs.joinmastodon.org/admin/setup/
+
+## サーバーのメンテナンス（`tootctl`コマンド）
+
+https://docs.joinmastodon.org/admin/tootctl/
 
 ## おはぎと話す（任意）
 

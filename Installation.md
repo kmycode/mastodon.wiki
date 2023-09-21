@@ -187,8 +187,8 @@ sudo vi /etc/nginx/sites-available/mastodon
 
 # example.com を自分のドメインに置き換える
 
-sudo nginx reload
-certbot --nginx -d example.com
+sudo systemctl reload nginx
+sudo certbot --nginx -d example.com    # <- ドメイン置き換える
 
 sudo cp /home/mastodon/live/dist/nginx.conf /etc/nginx/sites-available/mastodon
 sudo vi /etc/nginx/sites-available/mastodon
@@ -196,13 +196,13 @@ sudo vi /etc/nginx/sites-available/mastodon
 # example.com を自分のドメインに置き換える
 # SSL証明書ファイル設定（２行）のコメントを外してドメインを置き換える
 
-sudo nginx reload
+sudo systemctl reload nginx
 ```
 
 以上まで終わったら、Mastodonを起動します。これであなたのドメインからMastodonにアクセスできます。
 
 ```
-systemctl enable --now mastodon-web mastodon-sidekiq mastodon-streaming
+sudo systemctl enable --now mastodon-web mastodon-sidekiq mastodon-streaming
 ```
 
 基本設定はここまでです。お疲れさまでした。

@@ -169,11 +169,11 @@ PostgreSQLやRedisの接続情報は、すでに画面内に表示されてい�
 
 - データベースの初期化
   - 間違っていいえを選択した場合、`RAILS_ENV=production bin/rails db:setup`で行ってください
-- 初期アカウントの作成
-  - 間違っていいえを選択した場合、`RAILS_ENV=production bin/tootctl accounts create alice --email mail@example.com --role Owner --confirmed`で行ってください。なおその場合、`admin`や`info`など一部の予約されたIDは使用できません（逆に言うと`admin`でアカウント作りたければこの初期設定が唯一のチャンスです）
 - アセットのプリコンパイル
   - Webクライアント用のJavaScriptファイルをあらかじめ作る仕組みです
   - 間違っていいえを選択した場合、または失敗した場合、`RAILS_ENV=production bin/rails assets:precompile`で行ってください
+- 初期アカウントの作成
+  - 間違っていいえを選択した場合、`RAILS_ENV=production bin/tootctl accounts create alice --email mail@example.com --role Owner --confirmed`で行ってください。なおその場合、`admin`や`info`など一部の予約されたIDは使用できません（逆に言うと`admin`でアカウント作りたければこの初期設定が唯一のチャンスです）
 
 そのあとは必要に応じてcertbotの設定を行います。HTTPS接続できるようSSL証明書を作成する作業になります。すでにSSL証明書用意できてるよというつよつよの方はこの手順をスキップして、Nginxの設定をいい感じにして再起動、Mastoodnサーバーの起動までいってください。  
 下記のコマンドを実行する前に、あらかじめドメインのDNS設定を完了させてください。なお **`certbot`によって取得したSSL証明書は、90日ごとに更新する必要があります** 。

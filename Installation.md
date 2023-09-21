@@ -320,3 +320,7 @@ journalctl -r -u mastodon-streaming
 ```
 
 ユーザー設定画面でも「Sidekiq」という項目があり、そこからバックエンドタスクの状況を簡単に確認できます（上級者向け）。
+
+## kmyblueをアップデートする
+
+[[アップデート手順|Updation]]を参照してください。

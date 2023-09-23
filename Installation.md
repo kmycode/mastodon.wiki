@@ -180,6 +180,8 @@ PostgreSQLやRedisの接続情報は、すでに画面内に表示されてい�
   - アカウント作成時にパスワードが表示されるので忘れずにメモ。[パスワードなくした時に変更する手順はここから探してください](https://docs.joinmastodon.org/admin/tootctl/)
   - 間違っていいえを選択した場合、`RAILS_ENV=production bin/tootctl accounts create alice --email mail@example.com --role Owner --confirmed`で行ってください。なおその場合、`admin`や`info`など一部の予約されたIDは使用できません（逆に言うと`admin`でアカウント作りたければこの初期設定が唯一のチャンスです）
 
+なお上記コマンド（ `mastodon:setup` ）は、初期セットアップが終わってサーバーが立ち上がったのを確認したら**二度と使わないでください**。サーバーにはそれぞれの暗号キーというのがあるのですが、それがクリアされてしまいます。後からサーバーの設定を変更する場合は`.env.production`（環境変数）というファイルを編集してサーバーを再起動する感じになります。環境変数の一覧は、このページの下にリンクがあります。
+
 そのあとは必要に応じてcertbotの設定を行います。HTTPS接続できるようSSL証明書を作成する作業になります。すでにSSL証明書用意できてるよというつよつよの方はこの手順をスキップして、Nginxの設定をいい感じにして再起動、Mastoodnサーバーの起動までいってください。  
 下記のコマンドを実行する前に、あらかじめドメインのDNS設定を完了させてください。なお **`certbot`によって取得したSSL証明書は、90日ごとに更新する必要があります** 。
 
@@ -284,9 +286,10 @@ Sudachiインストール終了後、追加で/etc/elasticsearch/sudachi/config.
 
 Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は、検索機能を通して試します。
 
-## 環境設定をもっと細かく設定する（任意）
+## 環境変数をもっと細かく設定する、後から変える（任意）
 
-https://docs.joinmastodon.org/admin/config/
+https://docs.joinmastodon.org/admin/config/  
+[[kmyblue独自の環境変数|環境変数一覧]]
 
 ## 画像の置き場所をローカルではなくS3などのクラウドストレージにする（任意）
 

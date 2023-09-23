@@ -25,26 +25,26 @@ Welcome to the kmyblue wiki!
 * [[他サーバーの方がアンテナ機能への掲載を拒否する方法]]
 
 ## kmyblue独自実装API（Fedibird互換含む）
-* [[絵文字リアクションAPI]]（Fedibird互換）
-* [[絵文字リアクションAPI (glitch-soc)]]（glitch-soc互換）4.2.0以降対応予定／なお当該修正はglitch-socではまだレビュー中
-* [[横長絵文字API]]（Fedibird互換）
+* [[絵文字リアクションAPI]]（Fedibirdと互換）
+* [[横長絵文字API]]（Fedibirdと互換）
 * [[カスタム絵文字API]]（Fedibirdと一部互換）
 * [[リアクションデッキAPI]]
 * [[ローカル公開API]]
 * [[ログインユーザーのみ公開API]]
 * [[相互のみ公開API]]（Fedibirdと一部互換）
-* [[検索許可API]]（Fedibirdと一部互換）
-* [[メディア付き投票]]（Fedibird互換）
+* [[検索許可API]]（Fedibirdと互換）
+* [[メディア付き投票]]（Fedibirdと互換）
 * [[時限投稿API]]
 * [[MarkdownAPI]]
 * [[アンテナAPI]]
-* [[サークルAPI]]（Fedibirdと一部互換）（v6.0から大体互換＋kb独自API）
+* [[サークルAPI]]（Fedibirdと一部互換）（v6.0から互換）
+* [[アカウント検索API]]（Fedibirdと一部互換）（※Mastodon本家のAPI拡張）
 * [[フィルター拡張API]]
 * [[ブックマークカテゴリAPI]]
 * [[購読許可API]]
-* [[投稿参照API]]（Fedibird互換）
+* [[投稿参照API]]（Fedibirdと互換）
 * [[ドメインブロック拡張API]]
-* [[ユーザー追加設定API]]（Fedibird互換）
+* [[ユーザー追加設定API]]（Fedibirdと互換）
 * [[警告通知API]]
 * [[投稿内リンクの独自セキュリティ仕様]]
 

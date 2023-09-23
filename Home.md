@@ -38,7 +38,7 @@ Welcome to the kmyblue wiki!
 * [[時限投稿API]]
 * [[MarkdownAPI]]
 * [[アンテナAPI]]
-* [[サークルAPI]]（Fedibirdと一部互換）
+* [[サークルAPI]]（Fedibirdと一部互換）（v6.0から互換＋kb独自API）
 * [[フィルター拡張API]]
 * [[ブックマークカテゴリAPI]]
 * [[購読許可API]]

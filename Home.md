@@ -43,6 +43,7 @@ Welcome to the kmyblue wiki!
 * [[ブックマークカテゴリAPI]]
 * [[購読許可API]]
 * [[投稿参照API]]（Fedibirdと互換）
+* [[引用API]]（Fedibirdと一部互換）
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibirdと互換）
 * [[警告通知API]]

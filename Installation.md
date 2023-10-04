@@ -118,6 +118,12 @@ mastodon-sidekiq.service
 次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。URLにバージョン番号が入ってますがこれはスクリプトのバージョンであり、必ずこのバージョンのkmyblueがインストールされるというわけではないです。最新かLTSかは後で選べます。
 
 ```
+# 2023年10月11日以降は、念のため以下のコマンドを先に実行してください
+sudo apt update
+sudo apt install -y curl
+```
+
+```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
 ```
 

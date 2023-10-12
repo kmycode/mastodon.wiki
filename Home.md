@@ -16,7 +16,7 @@ Welcome to the kmyblue wiki!
 * [[検索オプション一覧]]
 
 ## kmyblueフォークサーバー管理者向け
-* [[kmyblueの初期セットアップまたは本家Mastodonからの変更|Installation]]
+* **[[kmyblueのインストール方法|Installation]]**
 * [[バージョンアップ|Updation]]
 * [[環境変数一覧]]
 

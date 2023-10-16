@@ -19,6 +19,7 @@ Welcome to the kmyblue wiki!
 * **[[kmyblueのインストール方法|Installation]]**
 * [[バージョンアップ|Updation]]
 * [[環境変数一覧]]
+* [[サーバー管理のヒント]]
 
 ## 他サーバーの方向け
 * [[他サーバーの方が検索結果への掲載を希望する方法]]

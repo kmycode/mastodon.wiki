@@ -338,6 +338,8 @@ RAILS_ENV=production bin/tootctl ohagi tsubuan
 
 https://docs.joinmastodon.org/admin/scaling/
 
+特にpgBouncerについては別途サーバー機器を用意する必要もないことから、小規模サーバーでも簡単に導入可能です。ぜひご検討ください。
+
 また、[pgTune](https://pgtune.leopard.in.ua/#/)というサイトを使ってPostgreSQLの設定を最適化することも可能です。
 
 ## サーバーのログを確認する（任意）

@@ -357,3 +357,7 @@ journalctl -r -u mastodon-streaming
 ## kmyblueをアップデートする
 
 [[アップデート手順|Updation]]を参照してください。
+
+## その他のチップ
+
+[[サーバー管理のヒント]]を参照してください。

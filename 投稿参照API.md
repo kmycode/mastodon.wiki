@@ -16,8 +16,6 @@
 ## Fedibird互換情報
 当サーバーの投稿参照機能はFedibirdと互換性があります。
 
-* 【23/7現在】`/api/v1/statuses/:statusId/context`において、Fedibirdでは参照ツリーを返すようですが、kmyblueでは直近の参照投稿しか返しません
-
 ## 既存のオブジェクトに追加されたプロパティ
 `status`オブジェクトに以下のプロパティが追加されています。
 ```json
@@ -74,9 +72,34 @@ PUT /api/v1/statuses/:statusId
 GET /api/v1/statuses/:statusId/context
 ```
 
+| パラメータ名 | 例 | 説明 |
+| --- | --- | --- |
+| `with_reference` | `1` | 指定された場合、`ancestors`と`references`を分離します (`9.0`以降) |
+
+#### 戻り値
+
+このAPIはVer 9.0で破壊的変更が加えられています。kmyblue独自の挙動をあらため、Fedibirdと互換の動きになるようにしたものです。ただしVer 9.0より前のバージョンで`with_reference`パラメータを指定してもエラーにはならないため、クライアントアプリ側では「`with_reference`パラメータは常に指定する。戻り値に`reference`プロパティが含まれていればそれを見て処理する」というように実装したほうが楽ではないかと思います。
+
+以下の戻り値が返ってくるのは、以下のいずれかの条件を満たした場合です
+
+- Ver 9.0 より前（5.x LTS含む）
+- Ver 9.0以降で`with_reference`パラメータを指定した場合
+
 ```json
 {
+  "ancestors": "（Status配列）この投稿が返信元として設定した投稿オブジェクト",
   "references": "（Status配列）この投稿が参照した投稿オブジェクトの一覧"
+}
+```
+
+以下の戻り値が返ってくるのは、以下の条件を満たした場合です
+
+- Ver 9.0以降で`with_reference`パラメータを指定しなかった場合
+
+```json
+{
+  "ancestors": "（Status配列）この投稿の返信元、ならびに参照した投稿オブジェクトの一覧",
+  "references": "（Status配列）常に空の配列"
 }
 ```
 

@@ -18,7 +18,7 @@
 ただし上記定義に従う購読機能はあくまで連合タイムラインの絞り込み機能であり、特定のアカウントのピックアップが容易であるかは曖昧です。購読される投稿を送信するサーバー管理者側が任意にその範囲を指定し、ドメインブロックなど必要な措置を行うことを想定すべきです。  
 例えば受信側サーバー（購読機能を実装するサーバー）がアカウントを指定して絞り込みを行う購読機能のみに`subscribableBy`を適用しても、単にドメインを指定して絞り込みを行う購読において人数の著しく少ないサーバーが指定された時、事実上前者の購読機能になる場合があります。それを考慮するかは、送信側・受信側サーバー管理者の判断に依存します。
 
-## 名前空間
+## JsonLd Context
 
 ```json
 {
@@ -45,6 +45,9 @@
 ```
 明示的に購読を許可する場合、配列の任意の位置に「https://www.w3.org/ns/activitystreams#Public」を設定する
   "subscribableBy": ["https://www.w3.org/ns/activitystreams#Public"]
+
+フォロワーのみに明示的に購読を許可する場合、配列の任意の位置にアカウントのフォロワー一覧のURLを設定する
+  "subscribableBy": ["https://kmy.blue/users/askyq/followers"]
 
 明示的に購読を許可しない場合、配列に「https://www.w3.org/ns/activitystreams#Public」を含めない
   "subscribableBy": []

@@ -120,7 +120,7 @@ mastodon-sidekiq.service
 
 次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。最新かLTSかは基本的には後で選びますが、実際にインストールするkmyblueのバージョンによって使用するセットアップスクリプトが異なりますのでご注意ください。
 
-*バージョン8以前（5.x LTS含む）インストールの場合**
+**バージョン8以前（5.x LTS含む）インストールの場合**
 ```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
 ```

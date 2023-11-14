@@ -118,10 +118,16 @@ mastodon-sidekiq.service
 
 まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。これは推奨ではなく必須です。
 
-次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。URLにバージョン番号が入ってますがこれはスクリプトのバージョンであり、必ずこのバージョンのkmyblueがインストールされるというわけではないです。最新かLTSかは後で選べます。
+次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。最新かLTSかは基本的には後で選びますが、実際にインストールするkmyblueのバージョンによって使用するセットアップスクリプトが異なりますのでご注意ください。
 
+*バージョン8以前（5.x LTS含む）インストールの場合**
 ```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
+```
+
+**バージョン9以降インストールの場合**
+```
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/9.0/setup1.sh)"
 ```
 
 このシェルスクリプトの実行には時間がかかります。実行途中で何度かユーザーの確認を求める画面が出ることがあります。私が確認したものは、全画面紫色のものが複数回、`mastodon`というユーザーを作成するときのユーザー情報入力です。基本的には全部何も入力・変更せずEnterで構いません。

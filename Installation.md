@@ -140,7 +140,7 @@ sudo su - mastodon
 # [推奨] LTS（比較的安定版）を使う場合
 ./setup2.sh
 
-# 最新バージョンを取り込む場合
+# 最新バージョンを取り込む場合（バージョン9以降インストールの場合、latestでも可）
 ./setup2.sh newest
 
 # [非推奨] kb_developmentの最新コミットを取り込む場合（開発用）

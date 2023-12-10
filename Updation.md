@@ -24,6 +24,9 @@ git reset --hard @
 以下、アップデート作業で使用する代表的なコマンドです。これ以外にも別途、リリースノートでコマンドが指定されている場合があります。
 
 ```
+# とりあえず最初にサーバー止める
+sudo systemctl stop mastodon-web mastodon-sidekiq
+
 # Rubyパッケージアップデート
 bundle intall
 
@@ -41,9 +44,8 @@ RAILS_ENV=production bin/rails assets:clobber # プリコンパイルがうま�
 RAILS_ENV=production bin/rails assets:precompile
 
 # サーバー再起動
-sudo systemctl restart mastodon-web
+sudo systemctl start mastodon-web mastodon-sidekiq
 sudo systemctl restart mastodon-streaming
-sudo systemctl restart mastodon-sidekiq
 ```
 
 また、以下にそうそう使わないコマンドを置いておきます。

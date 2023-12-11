@@ -29,10 +29,11 @@ Welcome to the kmyblue wiki!
 
 ## kmyblue独自実装API（Fedibird互換含む）
 * [[絵文字リアクションAPI]]（Fedibirdと互換）
+  * [[絵文字リアクション非対応サーバー区別API]]
+  * [[絵文字リアクション受け入れポリシーAPI]]
 * [[横長絵文字API]]（Fedibirdと互換）
 * [[カスタム絵文字API]]（Fedibirdと一部互換）
 * [[リアクションデッキAPI]]
-* [[絵文字リアクション非対応サーバー区別API]]
 * [[ローカル公開API]]
 * [[ログインユーザーのみ公開API]]
 * [[相互のみ公開API]]（Fedibirdと一部互換）

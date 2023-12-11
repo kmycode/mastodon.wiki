@@ -32,6 +32,7 @@ Welcome to the kmyblue wiki!
 * [[横長絵文字API]]（Fedibirdと互換）
 * [[カスタム絵文字API]]（Fedibirdと一部互換）
 * [[リアクションデッキAPI]]
+* [[絵文字リアクション非対応サーバー区別API]]
 * [[ローカル公開API]]
 * [[ログインユーザーのみ公開API]]
 * [[相互のみ公開API]]（Fedibirdと一部互換）
@@ -40,7 +41,7 @@ Welcome to the kmyblue wiki!
 * [[時限投稿API]]
 * [[MarkdownAPI]]
 * [[アンテナAPI]]
-* [[サークルAPI]]（Fedibirdと一部互換）（v6.0から互換）
+* [[サークルAPI]]（Fedibirdと一部互換）
 * [[アカウント検索API]]（Fedibirdと一部互換）（※Mastodon本家のAPI拡張）
 * [[フィルター拡張API]]
 * [[ブックマークカテゴリAPI]]
@@ -50,6 +51,8 @@ Welcome to the kmyblue wiki!
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibirdと互換）
 * [[警告通知API]]
+* [[リスト新着投稿通知API]]
+* [[ローカルタイムライン無効API]]（Fedibirdと互換）
 * [[投稿内リンクの独自セキュリティ仕様]]
 
 ### 廃止

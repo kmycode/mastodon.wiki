@@ -122,12 +122,14 @@ GET /api/v1/statuses/:statusId/references
 /(RT|QT|BT|RN|RE)((:|;)?\s+|:|;)(#{URI::DEFAULT_PARSER.make_regexp(%w(http https))})/
 ```
 
+なお上記のうち`QT`、`RE`は、最初のリンクが引用として扱われます。（kmyblueの内部処理において、引用は参照の特別な形態となっています）
+
 例えば以下のフォーマットは有効です。
 
 ```
-BT https://kmy.blue/@account/statuses/00000000000000
-RN: https://kmy.blue/@account/statuses/00000000000000
-RE:https://kmy.blue/@account/statuses/00000000000000
-QT:  https://kmy.blue/@account/statuses/00000000000000
-RT    https://kmy.blue/@account/statuses/00000000000000
+BT https://kmy.blue/@account/statuses/00000000000000    --- 参照
+RN: https://kmy.blue/@account/statuses/00000000000000   --- 参照
+RE:https://kmy.blue/@account/statuses/00000000000000    --- 引用
+QT:  https://kmy.blue/@account/statuses/00000000000000  --- 引用
+RT    https://kmy.blue/@account/statuses/00000000000000 --- 参照
 ```

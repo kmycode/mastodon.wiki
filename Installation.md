@@ -45,7 +45,9 @@ Ruby、ElasticSearch、ImageMagick、PostgreSQLなど必須ソフトウェアの
 # 初期環境からセットアップする
 
 ## 自力でセットアップ
-kmyblueのセットアップ方法は、本家Mastodonとほとんど同じです。違うのはクローンするリポジトリが異なる点、`yarn install`のときの警告数、kmyblueの設定に問題がありアセットのプリコンパイルに失敗する場合がある点だけです。（※kmyblueの設定に問題がある時は、気付き次第改善します。アセットのプリコンパイルでエラーが出た時はご連絡ください）
+kmyblueのセットアップ方法は、本家Mastodonとほとんど同じです。違うのはクローンするリポジトリが異なる点、チェックアウトするタグの命名規則が異なる点だけです。（※kmyblueの設定に問題がある時は、気付き次第改善します。アセットのプリコンパイルでエラーが出た時はご連絡ください）
+
+チェックアウトするタグの名前は、[Releases](https://github.com/kmycode/mastodon/releases)、[Tags](https://github.com/kmycode/mastodon/tags)をご確認ください。`kb_development`ブランチ（デフォルトブランチ）そのままだと、ほとんどの場合は開発中のバージョンになってしまいます。
 
 [Mastodon公式ドキュメント](https://docs.joinmastodon.org/admin/prerequisites/)に、セットアップ手順が丁寧に書かれています。現在このドキュメントはUbuntu 20.04 LTSを前提としていますが、22.04でもかなり参考になるはずです。  
 この通りにすれば絶対うまくいくというわけではありませんが（多くの場合、kmyblue特有の問題ではなく本家Mastodonでも同じ問題が発生します）、必ず助けになります。

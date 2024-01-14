@@ -16,7 +16,8 @@ git checkout kb5.0-lts
 git checkout kb6.0
 
 # なんかエラーが出る時はこれを試してから再チャレンジ
-git reset --hard @
+git stash push      <-- ソースをいじったとか心当たりのある人向け。後でgit stash popで戻せます
+git reset --hard @  <-- 心当たりのない人向け
 ```
 
 上で新しくなるのはソースコードだけです。サーバーの再起動、場合によってはライブラリのアップデートやアセットのプリコンパイルが必要です。[リリースノート](https://github.com/kmycode/mastodon/releases)も参照して、必要な作業を特定してください。

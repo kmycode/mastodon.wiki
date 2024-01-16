@@ -34,6 +34,8 @@
 ```
 bundle install
 yarn install
+RAILS_ENV=production bin/rails assets:clobber
+RAILS_ENV=production bin/rails assets:precompile
 RAILS_ENV=production bin/tootctl cache clear
 
 # ElasticSearchを使っている場合

@@ -62,7 +62,7 @@ journalctl -r -u mastodon-sidekiq
 # Rubyのバージョンアップ
 # たまにgitリポジトリのpullが必要だと言われることがあるので
 # その時は画面に書いてあるコマンドを実行する
-rbenv install 3.3.0
+RUBY_CONFIGURE_OPTS=--with-jemalloc rbenv install 3.3.0
 rbenv global 3.3.0
 
 # 動作がおかしい時、変なエラーが出る時、いっぺん試してみる

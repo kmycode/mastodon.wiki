@@ -29,7 +29,7 @@ git reset --hard @  <-- 心当たりのない人向け
 sudo systemctl stop mastodon-web mastodon-sidekiq
 
 # Rubyパッケージアップデート
-bundle intall
+bundle install
 
 # JSパッケージアップデート
 yarn install

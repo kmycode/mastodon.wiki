@@ -62,6 +62,7 @@ Welcome to the kmyblue wiki!
 * [[警告通知API]]
 * [[リスト新着投稿通知API]]
 * [[ローカルタイムライン無効API]]（Fedibirdと互換）
+* [[新規登録制限API]]
 * [[投稿内リンクの独自セキュリティ仕様]]
 
 ### 廃止

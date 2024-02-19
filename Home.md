@@ -3,7 +3,7 @@ Welcome to the kmyblue wiki!
 ## kmy.blueサーバー向けルール [[ライセンス|kmy.blueサーバー向けルールのライセンス]]
 [[kmy.blueサーバー向けルール]]に移しました
 
-## ユーザー向け機能説明
+## kmyblueフォークユーザー向け機能説明
 * [[検索オプション一覧]]
 
 ## kmyblueフォークサーバー管理者向け

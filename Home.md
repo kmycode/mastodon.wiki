@@ -10,6 +10,7 @@ Welcome to the kmyblue wiki!
 * **[[kmyblueのインストール方法|Installation]]**
 * [[バージョンアップ|Updation]]
 * [[環境変数一覧]]
+* [[本家と仕様の違う箇所]]
 * [[サーバー管理のヒント]]
 * [[重要な変更を含むリリース]]
 * [[本家に戻る方法|BackUpstream]]

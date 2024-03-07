@@ -1,15 +1,24 @@
 全文検索を行うには、ElasticSearchサーバーが必要です。ここではMastodonと同じ端末にインストールする方法を案内しますが、別々のサーバーにしたほうがいいです。`search deploy`という作業は必要ですが、いつでもサーバーを変更することはできます。  
 なおkmyblueにおいて、タグ検索、アンテナにElasticSearchは必要ありません。
 
-## バージョン11までのインストール方法
+## kmyblueバージョン11までのインストール方法
 
-kmyblueでは、Sudachiプラグインを『指定された方法で（Sudachiドキュメントと異なる方法で）』インストールしないと動作しません。ElasticSearchインストール→Sudachiインストール→Mastodonサーバー設定変更、の順番で行います。
+kmyblueでは、Sudachiプラグインの利用が前提になっています。Sudachiを使わないと動作しないようになっています。また、そのSudachiも『指定された方法で（Sudachiドキュメントと異なる方法で）』インストールしなければいけません。  
+手順としては、大体以下のような順番になります。
+
+1. ElasticSearchインストール
+2. Mastodonサーバー設定変更
+3. Sudachiインストール
+
+### 1-2. ElasticSearchインストール／サーバー設定変更
 
 ElasticSearchのインストール方法、サーバー設定変更方法（サーバー再起動はちょっと待って。後半にあるMastodonのソースコードを変更する作業は不要です）  
 https://docs.joinmastodon.org/admin/elasticsearch/
 
-インストール終わったら、下記URLの説明を見てElasticSearchにSudachiプラグインを追加してください。Sudachiプラグインは、ElasticSearchのバージョンによってダウンロードするファイルが分かれていますので、必ずお手元のElasticSearchのバージョンを確認して最適なファイルをダウンロードしてください。対応するバージョンがない場合もありますが、その時は[ElasticSearchのバージョンを下げます](https://zenn.dev/moru3_48/articles/f5a53e53e6b98f)。  
-手順書と異なる点として、辞書ファイル（sudachi dictionary archive）は`/etc/elasticsearch/sudachi`に格納してください。
+### 3. Sudachiインストール
+
+下記URLの説明を見てElasticSearchにSudachiプラグインを追加してください。Sudachiプラグインは、ElasticSearchのバージョンによってダウンロードするファイルが分かれていますので、必ずお手元のElasticSearchのバージョンを確認して最適なファイルをダウンロードしてください。対応するバージョンがない場合もありますが、その時は[ElasticSearchのバージョンを下げます](https://zenn.dev/moru3_48/articles/f5a53e53e6b98f)。  
+Sudachiのインストール手順書と異なる点として、辞書ファイル（sudachi dictionary archive）は`/etc/elasticsearch/sudachi`に格納してください。
 
 https://github.com/WorksApplications/elasticsearch-sudachi
 
@@ -22,3 +31,13 @@ Sudachiインストール終了後、追加で/etc/elasticsearch/sudachi/config.
 ```
 
 Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は、検索機能を通して試します。
+
+## kmyblueバージョン12以降のインストール方法
+
+準備中...
+
+## バージョン11以前から12へ移行する方法
+
+準備中...
+
+（単一ファイルコピーだけで済むようにしたい）

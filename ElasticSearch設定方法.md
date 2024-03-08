@@ -39,7 +39,7 @@ Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は�
 
 ```
 cp config/elasticsearch.default-ja-sudachi.yml .elasticsearch.yml
-# もしくは ln でシンボリックリンクを貼る方法でもいいかもしれない（未確認）
+# 設定ファイルをいじるつもりがないのなら ln でシンボリックリンクを貼る方法でもいいかもしれない（未確認）
 ```
 
 ただしkmyblueの今後のバージョンアップで、再度設定ファイルの更新作業が必要になる場合があります。  

@@ -34,7 +34,7 @@ Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は�
 
 ## kmyblueバージョン12以降の設定方法
 
-1. 「kmyblueバージョン11までの設定方法」を実行します
+1. 「kmyblueバージョン11までの設定方法」を実行します（Sudachiを使わない場合、Sudachiのインストールは不要です）
 2. 以下コマンドを実行します。なおコピーを行わなかった場合は、本家MastodonのElasticSearch設定がそのまま適用されます
 
 ```

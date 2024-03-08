@@ -54,6 +54,9 @@ ElasticSearchを利用する場合は、リリースノートの「その他」�
 ## `.elasticsearch.yml`のフォーマット
 
 ```yml
+version:
+  # 設定ファイルのバージョン。kmyblueのアップデート時にこのバージョンが上がると、ElasticSearchとの疎通時にエラーとなります
+
 accounts:
   # アカウント検索の設定
 

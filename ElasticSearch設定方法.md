@@ -35,10 +35,15 @@ Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は�
 ## kmyblueバージョン12以降の設定方法
 
 1. 「kmyblueバージョン11までの設定方法」を実行します
-2. 以下コマンドを実行します
+2. 以下コマンドを実行します。なおコピーを行わなかった場合は、本家MastodonのElasticSearch設定がそのまま適用されます
 
 ```
+# バージョン11以前のkmyblueと同じ設定（Sudachiプラグインによる日本語検索）を利用したい場合
 cp config/elasticsearch.default-ja-sudachi.yml .elasticsearch.yml
+
+# 本家Mastodonの設定をもとにカスタマイズしたい場合（Kuromojiを使う、韓国・中国語用のプラグインを使うなどの場合）
+cp config/elasticsearch.default.yml .elasticsearch.yml
+
 # 設定ファイルをいじるつもりがないのなら ln でシンボリックリンクを貼る方法でもいいかもしれない（未確認）
 ```
 

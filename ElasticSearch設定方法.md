@@ -42,9 +42,11 @@ cp config/elasticsearch.default-ja-sudachi.yml .elasticsearch.yml
 # 設定ファイルをいじるつもりがないのなら ln でシンボリックリンクを貼る方法でもいいかもしれない（未確認）
 ```
 
+`/home/mastodon/live/.elasticsearch.yml`は`.gitignore`に登録されていますので、このファイルを編集してもGitで競合は発生しません。本家のようにRubyのソースコードを直接いじることなく自由に編集できます。編集後は必要に応じて`tootctl search deploy`を実行した上でMastodonの再起動が必要です。
+
 ただしkmyblueの今後のバージョンアップで、再度設定ファイルの更新作業が必要になる場合があります。  
 ElasticSearchを利用する場合は、リリースノートの「その他」をこまめに確認してください。アップデート後にElasticSearchやChewyまわりでエラーが出る場合もリリースノートを確認してください。
 
 ## kmyblueバージョン11以前から12へ移行する方法
 
-「kmyblueバージョン12以降の設定方法」と同一です
+「kmyblueバージョン12以降の設定方法」の２のファイルコピーコマンドを実行してください

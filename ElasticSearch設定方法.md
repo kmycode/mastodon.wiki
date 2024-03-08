@@ -41,7 +41,8 @@ Mastodonサーバーを再起動します。ElasticSearchとの疎通確認は�
 # バージョン11以前のkmyblueと同じ設定（Sudachiプラグインによる日本語検索）を利用したい場合
 cp config/elasticsearch.default-ja-sudachi.yml .elasticsearch.yml
 
-# 本家Mastodonの設定をもとにカスタマイズしたい場合（Kuromojiを使う、韓国・中国語用のプラグインを使うなどの場合）
+# 本家Mastodonの設定をもとに自分でカスタマイズしたい場合（Kuromojiを使う、韓国・中国語用のプラグインを使うなどの場合）
+# コピーした上で自分で編集する
 cp config/elasticsearch.default.yml .elasticsearch.yml
 
 # 設定ファイルをいじるつもりがないのなら ln でシンボリックリンクを貼る方法でもいいかもしれない（未確認）
@@ -49,7 +50,7 @@ cp config/elasticsearch.default.yml .elasticsearch.yml
 
 `/home/mastodon/live/.elasticsearch.yml`は`.gitignore`に登録されていますので、このファイルを編集してもGitで競合は発生しません。本家のようにRubyのソースコードを直接いじることなく自由に編集できます。編集後は必要に応じて`tootctl search deploy`を実行した上でMastodonの再起動が必要です。
 
-ただしkmyblueの今後のバージョンアップで、再度設定ファイルの更新作業が必要になる場合があります。  
+ただし`.elasticsearch.yml`を作成した場合、kmyblueの今後のバージョンアップで、再度設定ファイルの更新作業が必要になることがあります。  
 ElasticSearchを利用する場合は、リリースノートの「その他」をこまめに確認してください。アップデート後にElasticSearchやChewyまわりでエラーが出る場合もリリースノートを確認してください。
 
 ## kmyblueバージョン11以前から12へ移行する方法

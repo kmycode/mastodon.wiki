@@ -50,3 +50,28 @@ ElasticSearchを利用する場合は、リリースノートの「その他」�
 ## kmyblueバージョン11以前から12へ移行する方法
 
 「kmyblueバージョン12以降の設定方法」の２のファイルコピーコマンドを実行してください
+
+## `.elasticsearch.yml`のフォーマット
+
+```yml
+accounts:
+  # アカウント検索の設定
+
+public_statuses:
+  # 投稿検索の設定（本家Mastodon（kmyblue、Fedibird以外）でindexableを有効にしたアカウントの投稿向け）
+
+statuses:
+  # 投稿検索の設定
+
+tags:
+  # ハッシュタグ検索の設定
+
+accounts_analyzers:
+public_statuses_analyzers:
+statuses_analyzers:
+tags_analyzers:
+  # それぞれの検索において、どのanalyzerを使うかの設定です
+  # それぞれの検索設定でanalyzerの名前を変更する、新しいanalyzerを追加する、
+  # 既存のanalyzerを削除するなどした場合は
+  # こちらの設定も適宜変更する必要があります
+```

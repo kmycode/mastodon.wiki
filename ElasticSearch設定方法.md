@@ -50,8 +50,13 @@ cp config/elasticsearch.default.yml .elasticsearch.yml
 
 `/home/mastodon/live/.elasticsearch.yml`は`.gitignore`に登録されていますので、このファイルを編集してもGitで競合は発生しません。本家のようにRubyのソースコードを直接いじることなく自由に編集できます。編集後は必要に応じて`tootctl search deploy`を実行した上でMastodonの再起動が必要です。
 
-ただし`.elasticsearch.yml`を作成した場合、kmyblueの今後のバージョンアップで、再度設定ファイルの更新作業が必要になることがあります。  
-ElasticSearchを利用する場合は、リリースノートの「その他」をこまめに確認してください。アップデート後にElasticSearchやChewyまわりでエラーが出る場合もリリースノートを確認してください。
+### `.elasticsearch.yml`とアップデート
+※この項目は、`.elasticsearch.yml`を生成したすべての環境に適用されます
+
+kmyblueのアップデート時に`.elasticsearch.yml`の`version`で指定されたバージョンが上がると、Mastodon起動時にエラーとなります。単にバージョン番号を変更するだけでなく、どこが変更されたか、新規に追加する必要のある設定がないか、リリースノート「その他」を必ず確認してください。
+もし「elasticsearch.default-ja-sudachi.yml」をコピーしただけで編集していない場合は、再度ファイルコピーで問題ありません。
+
+エラーが出ない場合でも、リリースノートは可能な限り毎回確認してください。デフォルトの設定が変更されている場合があります。
 
 ## kmyblueバージョン11以前から12へ移行する方法
 
@@ -62,11 +67,6 @@ ElasticSearchを利用する場合は、リリースノートの「その他」�
 ```yml
 version:
   # 設定ファイルのバージョン
-  # kmyblueのアップデート時にこのバージョンが上がると、Mastodon起動時にエラーとなります
-  # 単にバージョン番号を変更するだけでなく、どこが変更されたか、新規に追加する必要のある設定がないか、
-  # リリースノートを必ず確認してください
-  # もし「elasticsearch.default-ja-sudachi.yml」をコピーしただけで編集していない場合は
-  # 再度ファイルコピーで問題ありません
 
 accounts:
   # アカウント検索の設定

@@ -16,6 +16,7 @@ kmyblueは頻繁にバージョンアップを行います。
 1. kmyblueのリリースノートに、kmyblueバージョンに対応した本家Mastodonのバージョンが記載されています。**あなたのMastodonがそれよりも新しい場合、そのままではマイグレーションが行えません**ので、kmyblueの新しいリリースが出るまで待ってください。またはLTSの使用を諦めるなど各種検討をお勧めします
 1. Gitのリモートにkmyblueを追加して、そのままフェッチ・チェックアウトしてください
 1. データベースのマイグレーションなどを行ってください
+1. ElasticSearchを使う場合、[[ElasticSearch設定方法]]をご覧ください。本家とは設定方法が異なります
 
 ```
 sudo systemctl stop mastodon-*
@@ -131,12 +132,20 @@ mastodon-sidekiq.service
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
 ```
 
+**バージョン9以降インストールの場合 (新スクリプト)**  
+新スクリプトは、セットアップスクリプトの数が減っておりよりスムーズにセットアップできます。トラブルが発生した場合は下のスクリプトをお使いください
+```
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/12.0/setup1.sh)"
+```
+
 **バージョン9以降インストールの場合**
 ```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/9.0/setup1.sh)"
 ```
 
 このシェルスクリプトの実行には時間がかかります。実行途中で何度かユーザーの確認を求める画面が出ることがあります。私が確認したものは、全画面紫色のものが複数回、`mastodon`というユーザーを作成するときのユーザー情報入力です。基本的には全部何も入力・変更せずEnterで構いません。
+
+#### 旧スクリプト利用の場合
 
 上記スクリプトの実行が終了したあとは、下記コマンドを入力します。
 
@@ -164,16 +173,18 @@ sudo su - mastodon
 ./setup4.sh
 ```
 
-これが終わったら早速セットアップといきたいのですが、その前にPostgresSQLの`mastodon`アカウントのパスワードを変更したい人はいったん`root`ユーザーに戻って、以下のコマンドを実行してください。
+#### 新スクリプト利用の場合
+
+セットアップの最初で、インストールするkmyblueのバージョンを聞かれます。LTSを使いたい場合は`lts`、最新版は`latest`を入力し、Enterを押します。そのあとはセットアップが進みます。
+
+そのあと、画面の指示に従って以下のコマンドを実行します。
 
 ```
-sudo -u postgres psql << EOF
-  ALTER USER mastodon WITH PASSWORD 'ohagi';
-EOF
-
 sudo su - mastodon
-cd live
+./setup2.sh
 ```
+
+#### Mastodonの初期セットアップとサーバー設定・起動まで
 
 Mastodonの初期セットアップは、下記コマンドより実行できます。途中で設定に失敗した場合は最初からやり直す必要が発生するので、自動インストールスクリプトに以下のコマンドは含めていません。  
 今回のセットアップで、Dockerは使用していません。

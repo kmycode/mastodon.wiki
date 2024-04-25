@@ -130,8 +130,8 @@ mastodon-sidekiq.service
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
 ```
 
-**バージョン12以降インストールの場合 (新スクリプト)**  
-新スクリプトは、セットアップスクリプトの数が減っておりよりスムーズにセットアップできます。トラブルが発生した場合は下（バージョン9以降）のスクリプトをお使いください（2024年5月中旬バージョン12.0リリース以降利用可能です）
+**バージョン9以降インストールの場合 (新スクリプト)**  
+新スクリプトは、セットアップスクリプトの数が減っておりよりスムーズにセットアップできます。トラブルが発生した場合は下（バージョン9以降）のスクリプトをお使いください
 ```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/12.0/setup1.sh)"
 ```

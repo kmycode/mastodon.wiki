@@ -50,7 +50,6 @@ Welcome to the kmyblue wiki!
   * [[引用許可API]]
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibirdと互換）
-* [[警告通知API]]
 * [[リスト新着投稿通知API]]
 * [[ローカルタイムライン無効API]]（Fedibirdと互換）
 * [[新規登録制限API]]
@@ -59,6 +58,7 @@ Welcome to the kmyblue wiki!
 
 ### 廃止
 * [[メディア拡張API]] - 廃止済
+* [[警告通知API]] - バージョン12で廃止（本家が同様の機能を作ったため）
 
 ## kmyblue ActivityPub仕様（Fedibird互換含む）
 * [[検索許可AP仕様]]（Fedibird互換）

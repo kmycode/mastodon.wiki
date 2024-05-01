@@ -43,7 +43,7 @@ Welcome to the kmyblue wiki!
 * [[アカウント検索API]]（Fedibirdと一部互換）（※Mastodon本家のAPI拡張）
 * [[フィルター拡張API]]
 * [[ブックマークカテゴリAPI]]
-* [[購読許可API]]
+* [[購読許可API]]（購読許可機能自体を廃止予定）
 * [[投稿参照API]]（Fedibirdと互換）
 * [[引用API]]（Fedibirdと一部互換）
   * [[引用フィルターAPI]]（Fedibirdと互換）

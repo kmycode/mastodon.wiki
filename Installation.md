@@ -130,50 +130,14 @@ mastodon-sidekiq.service
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/5.0/setup1.sh)"
 ```
 
-**バージョン9以降インストールの場合 (新スクリプト)**  
-新スクリプトは、セットアップスクリプトの数が減っておりよりスムーズにセットアップできます。トラブルが発生した場合は下（バージョン9以降）のスクリプトをお使いください
+**バージョン9以降インストールの場合**  
 ```
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/12.0/setup1.sh)"
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
 ```
-
-**バージョン9以降インストールの場合**
-```
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/9.0/setup1.sh)"
-```
-
-このシェルスクリプトの実行には時間がかかります。実行途中で何度かユーザーの確認を求める画面が出ることがあります。私が確認したものは、全画面紫色のものが複数回、`mastodon`というユーザーを作成するときのユーザー情報入力などです。基本的には全部何も入力・変更せずEnterで構いません。
-
-#### 旧スクリプト利用の場合
-
-上記スクリプトの実行が終了したあとは、下記コマンドを入力します。
-
-```
-sudo su - mastodon
-
-# [推奨] LTS（比較的安定版）を使う場合
-./setup2.sh
-
-# 最新バージョンを取り込む場合（バージョン9以降インストールの場合、latestでも可）
-./setup2.sh newest
-
-# [非推奨] kb_developmentの最新コミットを取り込む場合（開発用）
-./setup2.sh debug
-```
-
-```
-exec bash
-exit
-sudo /home/mastodon/setup3.sh
-```
-
-```
-sudo su - mastodon
-./setup4.sh
-```
-
-#### 新スクリプト利用の場合
 
 セットアップの最初で、インストールするkmyblueのバージョンを聞かれます。LTSを使いたい場合は`lts`、最新版は`latest`を入力し、Enterを押します。そのあとはセットアップが進みます。
+
+このシェルスクリプトの実行には時間がかかります。実行途中で何度かユーザーの確認を求める画面が出ることがあります。私が確認したものは、全画面紫色のものが複数回、`mastodon`というユーザーを作成するときのユーザー情報入力などです。基本的には全部何も入力・変更せずEnterで構いません。
 
 そのあと、画面の指示に従って以下のコマンドを実行します。
 

@@ -9,6 +9,7 @@ Welcome to the kmyblue wiki!
 ## kmyblueフォークサーバー管理者向け
 * **[[kmyblueのインストール方法|Installation]]**
 * [[バージョンアップ|Updation]]
+  * [[サポート期間]]
 * [[ElasticSearch設定方法]]
 * [[環境変数一覧]]
 * [[本家と仕様の違う箇所]]

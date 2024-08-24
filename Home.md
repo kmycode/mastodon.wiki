@@ -45,7 +45,6 @@ Welcome to the kmyblue wiki!
 * [[アカウント検索API]]（Fedibirdと一部互換）（※Mastodon本家のAPI拡張）
 * [[フィルター拡張API]]
 * [[ブックマークカテゴリAPI]]
-* [[購読許可API]]（購読許可機能自体を廃止予定）
 * [[投稿参照API]]（Fedibirdと互換）
 * [[引用API]]（Fedibirdと一部互換）
   * [[引用フィルターAPI]]（Fedibirdと互換）
@@ -58,9 +57,12 @@ Welcome to the kmyblue wiki!
 * [[リモートサーバーの機能対応状況API]]（バージョン12以降）
 * [[投稿内リンクの独自セキュリティ仕様]]
 
+### 次回LTSで廃止予定
+* [[購読許可API]] - バージョン13で廃止（購読許可機能自体を廃止したため）
+* [[警告通知API]] - バージョン12で廃止（本家が同様の機能を作ったため）
+
 ### 廃止
 * [[メディア拡張API]] - 廃止済
-* [[警告通知API]] - バージョン12で廃止（本家が同様の機能を作ったため）
 
 ## kmyblue ActivityPub仕様（Fedibird互換含む）
 * [[検索許可AP仕様]]（Fedibird互換）

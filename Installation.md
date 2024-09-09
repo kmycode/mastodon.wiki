@@ -45,15 +45,14 @@ Ruby、ElasticSearch、ImageMagick、PostgreSQLなど必須ソフトウェアの
 # 初期環境からセットアップする
 
 ## 自力でセットアップ
+**Dockerはサポートしていません。現状、Dockerでインストールしようとすると本家Mastodonがインストールされてしまうので、`docker-compose.yml`を削除する方向で話を進めています。**
+
 kmyblueのセットアップ方法は、本家Mastodonとほとんど同じです。違うのはクローンするリポジトリが異なる点、チェックアウトするタグの命名規則が異なる点だけです。（※kmyblueの設定に問題がある時は、気付き次第改善します。アセットのプリコンパイルでエラーが出た時はご連絡ください）
 
 チェックアウトするタグの名前は、[Releases](https://github.com/kmycode/mastodon/releases)、[Tags](https://github.com/kmycode/mastodon/tags)をご確認ください。`kb_development`ブランチ（デフォルトブランチ）そのままだと、ほとんどの場合は開発中のバージョンになってしまいます。
 
 [Mastodon公式ドキュメント](https://docs.joinmastodon.org/admin/prerequisites/)に、セットアップ手順が丁寧に書かれています。現在このドキュメントはUbuntu 20.04 LTSを前提としていますが、22.04でもかなり参考になるはずです。  
 この通りにすれば絶対うまくいくというわけではありませんが（多くの場合、kmyblue特有の問題ではなく本家Mastodonでも同じ問題が発生します）、必ず助けになります。
-
-## Dockerからセットアップ
-開発者はDockerについてほぼ無知で、Dockerfileは本家のものそのままです。Dockerからのインストールについて何かトラブルがあってもサポートできませんので、ご了承ください。PRは受け付けます。
 
 ## 自動セットアップスクリプト
 Ubuntu 22.04 LTSの利用を前提としています。また動作確認は主にArmで行っておりますが、x86でも一応確認しています。あらかじめドメインの取得／メールサーバー（SMTPサーバー）の契約を済ませてください。

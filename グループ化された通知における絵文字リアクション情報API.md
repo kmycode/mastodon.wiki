@@ -10,13 +10,11 @@ Mastodon v4.3.0より実装された通知のグループ化APIにおいて、�
         {
           "emoji_reaction": {
             "name": "（文字列）絵文字リアクションの名前。😀/igyoのいずれかのフォーマットが入る。ドメイン名は含まれない",
-            "count": "（数値）常に1",
             "url": "（文字列|undefined）カスタム絵文字のURL",
             "static_url": "（文字列|undefined）アニメーションするカスタム絵文字の場合、アニメーションしない画像のURL",
             "domain": "（文字列|undefined|null）リモートからのカスタム絵文字の場合、カスタム絵文字のドメイン",
             "width": "（数値|undefined）カスタム絵文字の場合、画像の横幅",
-            "height": "（数値|undefined）カスタム絵文字の場合、画像の高さ",
-            "me": "（論理値）常にfalse"
+            "height": "（数値|undefined）カスタム絵文字の場合、画像の高さ"
           },
           "sample_account_ids": "（文字列配列）絵文字をつけたアカウント一覧"
         }

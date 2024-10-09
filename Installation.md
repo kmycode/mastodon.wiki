@@ -117,12 +117,17 @@ mastodon-sidekiq.service
 
 まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。
 
-Ubuntu 24.04ではセットアップスクリプトが途中で失敗するようです。スクリプトを実行する前に`sudo adduser --disabled-password mastodon`を実行するとうまくいくかもしれませんが動作未確認です。
-
 次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。  
 ※ダウンロードするスクリプトのURLにバージョン番号が書かれていますが、これは実際にインストールされるkmyblueのバージョンをあらわすものではありません
 
+**Ubuntu 20.04、22.04の場合**
 ```
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
+```
+
+**Ubuntu 24.04の場合**
+```
+sudo adduser --disabled-password mastodon
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
 ```
 

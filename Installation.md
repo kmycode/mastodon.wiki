@@ -188,7 +188,7 @@ sudo cp /home/mastodon/live/dist/nginx.conf /etc/nginx/sites-available/mastodon
 sudo sed -i s/example.com/[DOMAIN]/g /etc/nginx/sites-available/mastodon
 sudo vi /etc/nginx/sites-available/mastodon
 
-# SSL証明書ファイル設定（２行）のコメントを外してドメインを置き換える
+# viで、SSL証明書ファイル設定（２行）のコメントを外して保存
 
 sudo systemctl reload nginx
 ```

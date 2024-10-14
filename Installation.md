@@ -180,7 +180,6 @@ PostgreSQLやRedisの接続情報は、すでに画面内に表示されてい�
 # 下記内のDOMAINを自分のドメインに置き換えて実行してください（大カッコは不要）
 
 sudo cp /home/mastodon/live/dist/nginx-before-certbot.conf /etc/nginx/sites-available/mastodon
-sudo vi /etc/nginx/sites-available/mastodon
 sudo sed -i s/example.com/[DOMAIN]/g /etc/nginx/sites-available/mastodon
 sudo systemctl reload nginx
 sudo certbot --nginx -d [DOMAIN]

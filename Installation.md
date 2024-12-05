@@ -299,7 +299,11 @@ RAILS_ENV=production bin/tootctl ohagi tsubuan
 
 https://docs.joinmastodon.org/admin/scaling/
 
-特にpgBouncerについては別途サーバー機器を用意する必要もないことから、小規模サーバーでも簡単に導入可能です。ぜひご検討ください。
+特にpgBouncerについては別途サーバー機器を用意する必要もないことから、小規模サーバーでも簡単に導入可能です。ぜひご検討ください。ただしpgBouncerを使う場合、`.env.production`にはpgBouncer用のポート番号を設定すると思いますが、今後のkmyblueアップデートでDBのマイグレーションをする時、`DB_PORT`にPostgreSQLのポート番号を指定する必要があります。これは制限事項で、DBのマイグレーションはpgBouncerではなくPostgreSQLに対して直接かけなければいけません。
+
+```
+DB_PORT=5432 RAILS_ENV=production bin/rails db:migrate
+```
 
 また、[pgTune](https://pgtune.leopard.in.ua/#/)というサイトを使ってPostgreSQLの設定を最適化することも可能です。
 

@@ -45,14 +45,13 @@ kmyblueのセットアップ方法は、本家Mastodonとほとんど同じで�
 
 チェックアウトするタグの名前は、[Releases](https://github.com/kmycode/mastodon/releases)、[Tags](https://github.com/kmycode/mastodon/tags)をご確認ください。`kb_development`ブランチ（デフォルトブランチ）そのままだと、ほとんどの場合は開発中のバージョンになってしまいます。
 
-[Mastodon公式ドキュメント](https://docs.joinmastodon.org/admin/prerequisites/)に、セットアップ手順が丁寧に書かれています。現在このドキュメントはUbuntu 20.04 LTSを前提としていますが、22.04でもかなり参考になるはずです。  
-この通りにすれば絶対うまくいくというわけではありませんが（多くの場合、kmyblue特有の問題ではなく本家Mastodonでも同じ問題が発生します）、必ず助けになります。
+[Mastodon公式ドキュメント](https://docs.joinmastodon.org/admin/prerequisites/)に、セットアップ手順が丁寧に書かれています。この通りにすれば絶対うまくいくというわけではありませんが（多くの場合、kmyblue特有の問題ではなく本家Mastodonでも同じ問題が発生します）、必ず助けになります。
 
 ## Dockerによるインストール
 kmyblueは、`docker-compose.yml`についてMastodon本家にあるものを修正したものを一応用意していますが、実際にインストールして確認したわけではありません。インストールで不具合が出ても自己責任になる旨、ご了承の上お使いください。
 
 ## 自動セットアップスクリプト
-Ubuntu 22.04 LTSの利用を前提としています。あらかじめドメインの取得／メールサーバー（SMTPサーバー）の契約を済ませてください。
+Ubuntu 24.04 LTSの利用を前提としています。あらかじめドメインの取得／メールサーバー（SMTPサーバー）の契約を済ませてください。
 
 これはDockerではなく、サーバーに直接ソフトウェアをインストールするものです。OSは初期状態であることを前提とします。そうでない場合は、できるだけ前項の手動インストールをおすすめします。
 
@@ -115,19 +114,19 @@ mastodon-sidekiq.service
 
 ### インストール手順
 
-まず初期状態のUbuntu 22.04を立ち上げます。RAMは2GB以上にしましょう。
+まず初期状態のUbuntu 24.04を立ち上げます。RAMは2GB以上にしましょう。
 
 次に、以下のコマンドを入力します。`curl`はインストールされてると思いますが、されてなければ事前に`sudo apt install curl`で入れてください。  
 ※ダウンロードするスクリプトのURLにバージョン番号が書かれていますが、これは実際にインストールされるkmyblueのバージョンをあらわすものではありません
 
-**Ubuntu 20.04、22.04の場合**
-```
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
-```
-
 **Ubuntu 24.04の場合**
 ```
 sudo adduser --disabled-password mastodon
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
+```
+
+**Ubuntu 20.04、22.04の場合**（※24.04より古いOSは非推奨）
+```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
 ```
 

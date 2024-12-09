@@ -51,6 +51,7 @@ Welcome to the kmyblue wiki!
 * [[ドメインブロック拡張API]]
 * [[ユーザー追加設定API]]（Fedibirdと互換）
 * [[リスト新着投稿通知API]]
+* [[リスト・アンテナお気に入りAPI]]（Fedibirdと互換）
 * [[ローカルタイムライン無効API]]（Fedibirdと互換）
 * [[新規登録制限API]]
 * [[リモートサーバーの機能対応状況API]]（バージョン12以降）

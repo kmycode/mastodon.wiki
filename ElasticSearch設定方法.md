@@ -48,6 +48,9 @@ cp config/elasticsearch.default-ja-sudachi.yml .elasticsearch.yml       # 自分
 # 本家Mastodonの設定をもとに自分でカスタマイズしたい場合（Kuromojiを使う、韓国・中国語用のプラグインを使うなどの場合）
 # コピーした上で自分で編集する
 cp config/elasticsearch.default.yml .elasticsearch.yml
+
+# 本家Mastodonの欧米向け設定をそのまま使いたい場合
+# 何もしない
 ```
 
 `/home/mastodon/live/.elasticsearch.yml`は`.gitignore`に登録されていますので、このファイルを編集してもGitで競合は発生しません。本家のようにRubyのソースコードを直接いじることなく自由に編集できます。編集後は必要に応じて`tootctl search deploy`を実行した上でMastodonの再起動が必要です。

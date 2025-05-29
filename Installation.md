@@ -123,6 +123,9 @@ mastodon-sidekiq.service
 ```
 sudo adduser --disabled-password mastodon
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
+
+# kmyblue バージョン18 の場合、以下も必要
+sudo apt install -y libvips-tools
 ```
 
 **Ubuntu 20.04、22.04の場合**（※24.04より古いOSは非推奨）

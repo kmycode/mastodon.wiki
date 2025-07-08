@@ -36,7 +36,7 @@ RAILS_ENV=production bin/tootctl cache clear
 sudo systemctl start mastodon-web mastodon-streaming mastodon-sidekiq
 ```
 
-Ruby、ElasticSearch、ImageMagick、PostgreSQLなど必須ソフトウェアのバージョンは、本家Mastodonに準じます。リリースノートに対応する本家Mastodonバージョンが記載されていますので、本家Mastodonのリリースノートから対応するバージョンを探して調べてください。
+Ruby、ElasticSearch、libvips、PostgreSQLなど必須ソフトウェアのバージョンは、本家Mastodonに準じます。リリースノートに対応する本家Mastodonバージョンが記載されていますので、本家Mastodonのリリースノートから対応するバージョンを探して調べてください。
 
 # 初期環境からセットアップする
 
@@ -64,7 +64,6 @@ Ubuntu 24.04 LTSの利用を前提としています。あらかじめドメイ�
   - その他のサービスでは、ファイアウォールの設定が端末の外（コントロールパネルなど）にないか、設定方法など事前に確認してください
 - DNS（サーバーとドメインを繋げる）設定
 - ElasticSearchのインストール
-- libvipsのサポート（現在、ImageMagickを使うようになっています）
 - サーバーのチューイング（人が増えた場合の設定変更など）
 - スクリプト自体に間違いがあった場合のトラブルシューティング
 - Cloudflareとの連携時のトラブルシューティング
@@ -122,15 +121,7 @@ mastodon-sidekiq.service
 **Ubuntu 24.04の場合**
 ```
 sudo adduser --disabled-password mastodon
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
-
-# kmyblue バージョン18 の場合、以下も必要
-sudo apt install -y libvips-tools
-```
-
-**Ubuntu 20.04、22.04の場合**（※24.04より古いOSは非推奨）
-```
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/13.0/setup1.sh)"
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/kmycode/mastodon/kb_development/install/19.0/setup1.sh)"
 ```
 
 セットアップの最初で、インストールするkmyblueのバージョンを聞かれます。LTSを使いたい場合は`lts`、最新版は`latest`を入力し、Enterを押します。そのあとはセットアップが進みます。
